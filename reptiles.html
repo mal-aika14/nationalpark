@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <style>
+     .banner{
+            background-image: url(images/rep1.jpeg);
+            width: 100%;
+            height: 90vh;
+            /* max-width: 1000px; */
+            background-position: center;
+            background-size: cover;
+            
+        }
+        .text{
+             position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        text-align: center;
+        color: white;
+        }
+        .text h1{
+        text-transform: capitalize;
+
+
+        }
+        .text p{
+            font-size: 16px;
+        font-weight: bold;
+        }
+        .intro{
+            display: flex;
+            align-items: center;
+            max-width: 1000px;
+            margin: 40px auto;
+            gap: 30px;
+            padding: 0 20px;
+        }
+        .intro img{
+            width: 300px;
+            height: 350px;
+            border-radius: 17px;
+            object-fit: cover;
+        }
+        .intro-text h1{
+            font-size: 30px;
+            color: #1f3d1f;
+            text-transform: uppercase;
+            padding-bottom: 3%;
+            text-align: center;
+        }
+        .intro-text p{
+            font-size: 15px;
+            text-align: center;
+            font-weight: 500;
+        }
+       .stats {
+    background: linear-gradient(135deg, #1f3d1f, #16431d) !important;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.stats .cards {
+    background: transparent !important;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.stats-card {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 35px 20px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.stats-card h2 {
+    font-size: 40px;
+    font-weight: 800;
+    color: #ffffff !important;
+    margin-bottom: 10px;
+}
+
+.stats-card p {
+    font-size: 14px;
+    color: #cfe8cc !important;
+    line-height: 1.4;
+}
+       .reptiles-list {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.reptiles-list h2 {
+    text-transform: capitalize;
+    font-size: 32px;
+    color: #1f3d1f;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.reptiles-list h2::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    background: rgb(16, 67, 16);
+    margin: 14px auto 0;
+    border-radius: 2px;
+}
+
+.reptiles-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 35px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.reptiles-list thead tr {
+    background: rgb(16, 67, 16);
+}
+
+.reptiles-list thead th {
+    color: #fff;
+    text-align: left;
+    padding: 18px 22px;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.reptiles-list tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background 0.25s ease;
+}
+
+.reptiles-list tbody tr:last-child {
+    border-bottom: none;
+}
+
+.reptiles-list tbody tr:nth-child(even) {
+    background: #f8faf7;
+}
+
+.reptiles-list tbody tr:hover {
+    background: #eef3ec;
+}
+
+.reptiles-list tbody td {
+    padding: 18px 22px;
+    font-size: 14.5px;
+    color: #444;
+    font-weight: 700;
+    color: #1f3d1f;
+}
+
+.reptiles-list tbody td:not(:first-child) {
+    font-weight: 400;
+    color: #444;
+}
+
+.reptiles-list td em {
+    color: #666;
+    font-weight: 400;
+}
+
+/* ---------- Status badges (same system as mammals table) ---------- */
+.statuus {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: capitalize;
+}
+
+.vvulnerable { background: #d9822b; }
+.lleast { background: rgb(16, 67, 16); }
+.eendangered { background: #c0392b; }
+.nnear { background: #c99a2e; }
+
+/* ---------- View button ---------- */
+
+
+.reptiles-list .view-btn {
+    background: rgb(16, 67, 16);
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: capitalize;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.reptiles-list .view-btn:hover {
+    background: #1f3d1f;
+    transform: translateY(-2px);
+}
+.reptiles-list button a {
+    color: #fff;
+    text-decoration: none;
+}
+
+        .featured-reptiles{
+            padding: 60px 8%;
+
+        }
+        .featured-reptiles h2{
+            text-align: center;
+            font-size: 38px;
+            color: #1f3d1f;
+            text-transform: capitalize;
+            padding-bottom: 4%;
+        }
+        .reptiles-grid{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .reptiles-card{
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(128, 128, 128, 0.357);
+            transition: transform 0.3s;
+        }
+        .reptiles-card:hover{
+            transform: translateY(-7px);
+        }
+        .reptiles-card img{
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .card-content{
+            padding: 20px;
+        }
+        .card-content h3{
+            text-transform: capitalize;
+            color: green;
+            margin-bottom: 5px;
+        }
+        .card-content em{
+            font-size: 14px;
+            text-transform: capitalize;
+        }
+         .status{
+            display: inline-block;
+            margin: 10px 0;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+
+        }
+        .vulnerable{
+            background: #00000057;
+            color: white;
+        }
+        .endangered{
+              background: #00000057;
+            color: white;
+        }
+        .near{
+              background: #00000057;
+            color: white;
+        }
+        .least{
+              background: #00000057;
+            color: white;
+        }
+        .parks span{
+            display: inline-block;
+            padding: 6px 10px;
+            margin: 5px 5px 0 0;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+        .reptile-category{
+            padding: 40px 60px;
+        }
+        .reptile-category h2{
+            color: #1f3d1f;
+            font-size: 35px;
+            margin-bottom: 25px;
+            text-transform: capitalize;
+            text-align: center;
+        }
+        .category-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .category-carrd{
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(128, 128, 128, 0.246);
+            overflow: hidden;
+        }
+        .cat-head{
+            padding: 12px 15px;
+            color: white;
+
+        }
+        .red{background: rgba(158, 7, 7, 0.716);}
+        .green{
+            background: #1f3d1fcd;
+        }
+        .yellow{
+            background: rgba(180, 180, 13, 0.617);
+        }
+        .category-carrd ul{
+            list-style: none;
+            padding: 15px;
+            margin: 0;
+        }
+        .category-carrd ul li{
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.408);
+            font-size: 14px;
+            font-weight: 400;
+        }
+        .category-carrd ul li:last-child{
+            border-bottom: none;
+        }
+        .category-carrd em{
+            color: rgba(143, 68, 17, 0.819);
+            
+            font-size: 13px;
+        }
+
+        .conservation{
+            margin: 50px 60px;
+            border-radius: 13px;
+            box-shadow: 0 4px 10px rgba(128, 128, 128, 0.309);
+            overflow: hidden;
+        }
+        .conservation-head{
+            background: #1f3d1f;
+            color: white;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 17px;
+        }
+        .conservation-content{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 25px;
+        }
+        .conservation-box h3{
+            margin-bottom: 12px;
+            color: #1f3d1f;
+            text-transform: capitalize;
+
+        }
+        .conservation-box ul {
+            padding-left: 18px;
+        }
+        .conservation-box ul li{
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        .did-you-know{
+            background: #8f531c94;
+            padding: 14px 20px;
+            font-size: 14px;
+            
+            
+        }
+
+        /* ── TABLET (max 1024px) ── */
+@media (max-width: 1024px) {
+
+    /* Intro */
+    .intro {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .intro img {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    /* Stats cards */
+    .cards {
+        gap: 40px;
+        padding: 50px 30px;
+    }
+
+    /* Featured reptiles: 2 columns */
+    .reptiles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Conservation */
+    .conservation {
+        margin: 50px 30px;
+    }
+}
+/* Tablet: 3 columns */
+@media (max-width: 992px) {
+    .stats .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .stats-card {
+        padding: 28px 16px;
+    }
+
+    .stats-card h2 {
+        font-size: 34px;
+    }
+}
+
+/* Small tablet / large mobile: 2 columns */
+@media (max-width: 700px) {
+    .stats {
+        padding: 50px 16px;
+    }
+
+    .stats .h2 h2 {
+        font-size: 26px;
+    }
+
+    .stats .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .stats-card {
+        padding: 25px 14px;
+    }
+
+    .stats-card h2 {
+        font-size: 30px;
+    }
+
+    .stats-card p {
+        font-size: 13px;
+    }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 420px) {
+    .stats .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-card h2 {
+        font-size: 32px;
+    }
+}
+
+
+/* ── MOBILE (max 768px) ── */
+@media (max-width: 768px) {
+
+    /* Banner text */
+    .text h1 {
+        font-size: 22px;
+        padding: 0 15px;
+    }
+
+    .text p {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+
+    /* Intro */
+    .intro {
+        flex-direction: column;
+        margin: 25px auto;
+        gap: 20px;
+    }
+
+    .intro img {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    .intro-text h1 {
+        font-size: 22px;
+    }
+
+    .intro-text p {
+        font-size: 14px;
+    }
+
+   
+
+   
+
+
+    /* Featured reptiles: 1 column */
+    .featured-reptiles {
+        padding: 40px 20px;
+    }
+
+    .featured-reptiles h2 {
+        font-size: 26px;
+    }
+
+    .reptiles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reptiles-card img {
+        height: 200px;
+    }
+
+    /* Reptile categories */
+    .reptile-category {
+        padding: 30px 20px;
+    }
+
+    .reptile-category h2 {
+        font-size: 26px;
+    }
+
+    /* Conservation */
+    .conservation {
+        margin: 30px 15px;
+    }
+
+    .conservation-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .conservation-head {
+        font-size: 15px;
+    }
+
+    .conservation-box h3 {
+        font-size: 16px;
+    }
+
+    .conservation-box ul li {
+        font-size: 13px;
+    }
+
+    .did-you-know {
+        font-size: 13px;
+        padding: 12px 15px;
+    }
+}
+
+
+/* ── SMALL MOBILE (max 480px) ── */
+@media (max-width: 480px) {
+
+    .text h1 {
+        font-size: 18px;
+    }
+
+    .text p {
+        font-size: 12px;
+    }
+
+    .intro-text h1 {
+        font-size: 18px;
+    }
+
+    .intro-text p {
+        font-size: 13px;
+    }
+
+    .stats .h2 {
+        font-size: 18px;
+    }
+
+    .stats-card h2 {
+        font-size: 20px;
+    }
+
+    .stats-card p {
+        font-size: 12px;
+    }
+
+    .reptiles-list h2 {
+        font-size: 18px;
+    }
+
+    .featured-reptiles h2 {
+        font-size: 22px;
+    }
+
+    .reptiles-card img {
+        height: 170px;
+    }
+
+    .card-content h3 {
+        font-size: 16px;
+    }
+
+    .reptile-category h2 {
+        font-size: 20px;
+    }
+
+    .category-carrd ul li {
+        font-size: 13px;
+    }
+
+    .conservation-head {
+        font-size: 14px;
+    }
+}
+
+/* ── STATUS BADGE FIX ── */
+@media (max-width: 768px) {
+    .statuus {
+        font-size: 12px;
+        padding: 3px 7px;
+        white-space: nowrap;
+    }
+
+    table td {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ---------- Responsive (same as mammals table) ---------- */
+@media (max-width: 992px) {
+    .reptiles-list h2 { font-size: 28px; }
+    .reptiles-list thead th,
+    .reptiles-list tbody td { padding: 14px 16px; font-size: 13.5px; }
+}
+
+@media (max-width: 768px) {
+    .reptiles-list { padding: 0 16px; margin: 40px auto; }
+    .reptiles-list h2 { font-size: 24px; }
+
+    .reptiles-list table,
+    .reptiles-list thead,
+    .reptiles-list tbody,
+    .reptiles-list th,
+    .reptiles-list td,
+    .reptiles-list tr { display: block; }
+
+    .reptiles-list thead tr { display: none; }
+
+    .reptiles-list tbody tr {
+        margin-bottom: 16px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        padding: 16px 18px;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .reptiles-list tbody tr:nth-child(even) { background: #fff; }
+
+    .reptiles-list tbody td {
+        padding: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 14px;
+    }
+
+    .reptiles-list tbody td:last-child { border-bottom: none; }
+
+    .reptiles-list tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: #1f3d1f;
+        margin-right: 12px;
+    }
+}
+        
+    </style>
+
+    
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ══ DESKTOP / STICKY NAVBAR ══ -->
+<header class="navbar">
+
+  <div class="logo">
+    <img src="images/image9-removebg-preview.png" alt="Logo">
+    <span>National Park</span>
+  </div>
+
+  <!-- Desktop nav -->
+  <nav>
+    <ul class="nav-links">
+
+      <li>
+        <a href="index.html">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+      </li>
+
+      <li>
+        <a href="about.html">
+          <i class="fa-solid fa-circle-info"></i> About
+        </a>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">
+          <i class="fa-solid fa-mountain-sun"></i> Parks ▾
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="kruger.html"><i class="fa-solid fa-location-dot"></i> Kruger</a></li>
+          <li><a href="serengeti.html"><i class="fa-solid fa-location-dot"></i> Serengeti</a></li>
+          <li><a href="masai_mara.html"><i class="fa-solid fa-location-dot"></i> Masai Mara</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">
+          <i class="fa-solid fa-paw"></i> Wildlife ▾
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="mammals.html"><i class="fa-solid fa-horse"></i> Mammals</a></li>
+          <li><a href="reptiles.html"><i class="fa-solid fa-dragon"></i> Reptiles</a></li>
+          <li><a href="birds.html"><i class="fa-solid fa-dove"></i> Birds</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="information.html">
+          <i class="fa-solid fa-circle-info"></i> Information
+        </a>
+      </li>
+
+      <li>
+        <a href="map.html">
+          <i class="fa-solid fa-map"></i> Site Map
+        </a>
+      </li>
+
+      <li>
+        <a href="contact.html">
+          <i class="fa-solid fa-phone"></i> Contact
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+
+  <a href="contact.html" class="nav-btn">
+    <i class="fa-solid fa-calendar-check"></i> Plan Visit
+  </a>
+
+  <!-- Hamburger (mobile only) -->
+  <button class="hamburger-btn" onclick="openSidebar()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+
+</header>
+
+<!-- ══ MOBILE SIDEBAR ══ -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="sidebar-header">
+    <div class="logo">
+      <img src="images/image9-removebg-preview.png" alt="Logo">
+      <span>National Park</span>
+    </div>
+    <button class="close-btn" onclick="closeSidebar()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <ul class="sidebar-links">
+
+    <li>
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+    </li>
+
+    <li>
+      <a href="about.html">
+        <i class="fa-solid fa-circle-info"></i> About
+      </a>
+    </li>
+
+    <li>
+      <a href="#" class="dropdown-parent" onclick="toggleSubMenu(this, event)">
+        <i class="fa-solid fa-mountain-sun"></i> Parks
+        <span class="arrow-icon">▾</span>
+      </a>
+      <ul class="sub-menu">
+        <li><a href="kruger.html"><i class="fa-solid fa-location-dot"></i> Kruger</a></li>
+        <li><a href="serengeti.html"><i class="fa-solid fa-location-dot"></i> Serengeti</a></li>
+        <li><a href="masai_mara.html"><i class="fa-solid fa-location-dot"></i> Masai Mara</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="#" class="dropdown-parent" onclick="toggleSubMenu(this, event)">
+        <i class="fa-solid fa-paw"></i> Wildlife
+        <span class="arrow-icon">▾</span>
+      </a>
+      <ul class="sub-menu">
+        <li><a href="mammals.html"><i class="fa-solid fa-horse"></i> Mammals</a></li>
+        <li><a href="reptiles.html"><i class="fa-solid fa-dragon"></i> Reptiles</a></li>
+        <li><a href="birds.html"><i class="fa-solid fa-dove"></i> Birds</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="information.html">
+        <i class="fa-solid fa-circle-info"></i> Information
+      </a>
+    </li>
+
+    <li>
+      <a href="map.html">
+        <i class="fa-solid fa-map"></i> Site Map
+      </a>
+    </li>
+
+    <li>
+      <a href="contact.html">
+        <i class="fa-solid fa-phone"></i> Contact
+      </a>
+    </li>
+
+  </ul>
+
+  <a href="contact.html" class="nav-btn">
+    <i class="fa-solid fa-calendar-check"></i> Plan Visit
+  </a>
+
+</aside>
+    <div class="banner">
+        <div class="text">
+            <h1>Explore the World of Reptiles</h1>
+      <p>Discover fascinating species, habitats, and behaviors.</p>
+        </div>
+    </div>
+    <div class="intro">
+        <div class="intro-img">
+            <img src="images/rep2.jpeg" alt="">
+        </div>
+        <div class="intro-text">
+            <h1>introduction</h1>
+
+            <p>
+African national parks such as Serengeti, Kruger, and Masai Mara are also rich in reptile diversity. 
+These protected areas are home to powerful reptiles like crocodiles, large pythons, and monitor lizards, 
+as well as smaller species of snakes, geckos, and turtles. Reptiles play a vital role in maintaining ecological 
+balance by controlling prey populations and supporting food chains. Conservation efforts within national parks 
+help protect these ancient species and preserve their natural habitats for future generations.
+</p>
+
+        </div>
+    </div>
+   <div class="stats">
+  <div class="h2">
+    <h2> Reptiles at a Glance </h2>
+  </div>
+
+  <div class="cards">
+    <div class="stats-card">
+      <h2>150+</h2>
+      <p>Reptile Species</p>
+    </div>
+
+    <div class="stats-card">
+      <h2>60+</h2>
+      <p>Protected Reptiles</p>
+    </div>
+
+    <div class="stats-card">
+      <h2>1800+</h2>
+      <p>Desert & Wetland Areas</p>
+    </div>
+
+    <div class="stats-card">
+      <h2>18+</h2>
+      <p>Reptile Habitats</p>
+    </div>
+
+    <div class="stats-card">
+      <h2>12+</h2      >
+      <p>Snake & Lizard Species</p>
+    </div>
+  </div>
+</div>
+ <section class="reptiles-list">
+    <h2>Major Reptiles of African National Parks</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Common Name</th>
+                <th>Scientific Name</th>
+                <th>Conservation Status</th>
+                <th>Found In Park</th>
+                <th>Category</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Common Name">Nile Crocodile</td>
+                <td data-label="Scientific Name"><em>Crocodylus niloticus</em></td>
+                <td data-label="Conservation Status"><span class="statuus lleast">Least Concern</span></td>
+                <td data-label="Found In Park">Kruger National Park, Serengeti</td>
+                <td data-label="Category">Crocodiles</td>
+               <td data-label="Details"><a href="masai mara.html" class="view-btn">view</a></td>
+            </tr>
+            <tr>
+                <td data-label="Common Name">African Spurred Tortoise</td>
+                <td data-label="Scientific Name"><em>Centrochelys sulcata</em></td>
+                <td data-label="Conservation Status"><span class="statuus vvulnerable">Vulnerable</span></td>
+                <td data-label="Found In Park">Masai Mara National Reserve</td>
+                <td data-label="Category">Tortoises</td>
+                 <td data-label="Details"><a href="masai mara.html" class="view-btn">view</a></td>
+               
+            </tr>
+            <tr>
+                <td data-label="Common Name">Monitor Lizard</td>
+                <td data-label="Scientific Name"><em>Varanus niloticus</em></td>
+                <td data-label="Conservation Status"><span class="statuus lleast">Least Concern</span></td>
+                <td data-label="Found In Park">Kruger National Park</td>
+                <td data-label="Category">Lizards</td>
+                 <td data-label="Details"><a href="masai mara.html" class="view-btn">view</a></td>
+                
+            </tr>
+            <tr>
+                <td data-label="Common Name">Puff Adder</td>
+                <td data-label="Scientific Name"><em>Bitis arietans</em></td>
+                <td data-label="Conservation Status"><span class="statuus vvulnerable">Vulnerable</span></td>
+                <td data-label="Found In Park">Serengeti National Park</td>
+                <td data-label="Category">Snakes</td>
+                <td data-label="Details"><a href="masai mara.html" class="view-btn">view</a></td>
+            </tr>
+            <tr>
+                <td data-label="Common Name">Chameleon</td>
+                <td data-label="Scientific Name"><em>Chamaeleonidae</em></td>
+                <td data-label="Conservation Status"><span class="statuus lleast">Least Concern</span></td>
+                <td data-label="Found In Park">Masai Mara National Reserve</td>
+                <td data-label="Category">Lizards</td>
+             <td data-label="Details"><a href="masai mara.html" class="view-btn">view</a></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+  <section class="featured-reptiles">
+    <h2>featured reptiles</h2>
+    <div class="reptiles-grid">
+        <div class="reptiles-card">
+            <img src="images/Nile Crocodile.jpeg" alt="nile crocodile">
+            <div class="card-content">
+                <h3>Nile Crocodile</h3>
+                <em>Crocodylus niloticus</em>
+                <span class="status least">Least Concern</span>
+                <p>Largest freshwater predator, found in rivers and lakes across parks.</p>
+                <h4>Found in: </h4>
+                <div class="parks">
+                    <span>Kruger</span>
+                    <span>Serengeti</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="reptiles-card">
+            <img src="images/African Spurred Tortoise.jpeg" alt="african spurred tortoise">
+            <div class="card-content">
+                <h3>African Spurred Tortoise</h3>
+                <em>Centrochelys sulcata</em>
+                <span class="status vulnerable">Vulnerable</span>
+                <p>Large herbivorous tortoise that inhabits dry savannas and grasslands.</p>
+                <h4>Found in: </h4>
+                <div class="parks">
+                    <span>Masai Mara</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="reptiles-card">
+            <img src="images/Monitor Lizard.jpeg" alt="monitor lizard">
+            <div class="card-content">
+                <h3>Monitor Lizard</h3>
+                <em>Varanus niloticus</em>
+                <span class="status least">Least Concern</span>
+                <p>Large lizard species, mainly found near water bodies.</p>
+                <h4>Found in: </h4>
+                <div class="parks">
+                    <span>Kruger</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="reptiles-card">
+            <img src="images/Puff Adder.jpeg" alt="puff adder">
+            <div class="card-content">
+                <h3>Puff Adder</h3>
+                <em>Bitis arietans</em>
+                <span class="status vulnerable">Vulnerable</span>
+                <p>Venomous snake, common in grasslands and forests.</p>
+                <h4>Found in: </h4>
+                <div class="parks">
+                    <span>Serengeti</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="reptiles-card">
+            <img src="images/abc.jpeg" alt="chameleon">
+            <div class="card-content">
+                <h3>Chameleon</h3>
+                <em>Chamaeleonidae</em>
+                <span class="status least">Least Concern</span>
+                <p>Color-changing lizard, well adapted to shrubs and trees.</p>
+                <h4>Found in: </h4>
+                <div class="parks">
+                    <span>Masai Mara</span>
+                    <span>Serengeti</span>
+                </div>
+            </div>
+        </div>
+        <div class="reptiles-card">
+    <img src="images/aabbcc.jpeg" alt="african softshell turtle">
+    <div class="card-content">
+        <h3>African Softshell Turtle</h3>
+        <em>Trionyx triunguis</em>
+        <span class="status vulnerable">Vulnerable</span>
+        <p>Freshwater turtle with a soft shell, found in rivers and wetlands.</p>
+        <h4>Found in: </h4>
+        <div class="parks">
+            <span>Serengeti</span>
+            <span>Kruger</span>
+        </div>
+    </div>
+</div>
+    </div>
+</section>
+
+    <section class="reptile-category">
+    <h2>reptile categories</h2>
+    <div class="category-grid">
+        <div class="category-carrd">
+            <div class="cat-head green">🐊 Crocodiles & Alligators</div>
+            <ul>
+                <li>Nile Crocodile <em>(Crocodylus niloticus)</em></li>
+                <li>Dwarf Crocodile <em>(Osteolaemus tetraspis)</em></li>
+            </ul>
+        </div>
+        <div class="category-carrd">
+            <div class="cat-head yellow">🦎 Lizards & Chameleons</div>
+            <ul>
+                <li>Monitor Lizard <em>(Varanus niloticus)</em></li>
+                <li>Chameleon <em>(Chamaeleonidae)</em></li>
+                <li>Agama Lizard <em>(Agamidae)</em></li>
+            </ul>
+        </div>
+        <div class="category-carrd">
+            <div class="cat-head red">🐍 Snakes</div>
+            <ul>
+                <li>Puff Adder <em>(Bitis arietans)</em></li>
+                <li>Black Mamba <em>(Dendroaspis polylepis)</em></li>
+                <li>Egyptian Cobra <em>(Naja haje)</em></li>
+            </ul>
+        </div>
+    </div>
+</section>
+  
+   <section class="conservation">
+    <div class="conservation-head">
+        🦎 Reptile Conservation Information
+    </div>
+    <div class="conservation-content">
+        <div class="conservation-box">
+            <h3>Threats to reptiles</h3>
+            <ul> 
+                <li><strong>Habitat Loss:</strong> Wetlands and forests being converted for human use</li>
+                <li><strong>Poaching:</strong> Illegal trade of turtles, tortoises, and crocodiles</li>
+                <li><strong>Pollution:</strong> Water contamination harming aquatic reptiles</li>
+                <li><strong>Climate Change:</strong> Temperature changes affecting breeding cycles</li>
+                <li><strong>Predation:</strong> Invasive species and domestic animals preying on eggs</li>
+            </ul>
+        </div>
+        <div class="conservation-box">
+            <h3>Conservation efforts</h3>
+            <ul>
+                <li>Protected reserves and national parks for reptiles</li>
+                <li>Anti-poaching patrols and wildlife protection laws</li>
+                <li>Captive breeding and release programs</li>
+                <li>Research and habitat restoration projects</li>
+                <li>Public awareness campaigns on reptile importance</li>
+            </ul>
+        </div>
+    </div>
+    <div class="did-you-know">
+        💡 <strong>Did you know?</strong>
+        African spurred tortoises, Nile crocodiles, and chameleons in Serengeti, Kruger, and Masai Mara help maintain ecological balance.
+    </div>
+</section>
+          
+           
+    <footer class="footer" id="footer1">
+<script src="footer.js"></script>
+</footer>
+
+        
+    <script src="script.js"></script>
+</body>
+</html>

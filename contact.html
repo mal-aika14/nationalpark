@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+        <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <style>
+
+        *{
+            box-sizing: border-box;
+        }
+/* ============ Page Heading ============ */
+.geo > h1,
+.contact-page h1,
+body > h1.page-title {   /* naya class jo standalone h1 ke liye */
+    text-transform: capitalize;
+    font-size: 34px;
+    color: #1f3d1f;
+    font-weight: 700;
+    text-align: center;
+    max-width: 1300px;
+    margin: 50px auto 10px;
+    padding: 0 20px;
+}
+
+/* ============ Map + Contact Form Section ============ */
+.geo {
+    max-width: 1300px;
+    margin: 40px auto 70px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    border-radius: 16px;
+    z-index: 1;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    background: #e8ece5; /* placeholder color until map loads */
+}
+
+.contact-right {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.contact-right h2 {
+    text-transform: capitalize;
+    font-size: 24px;
+    color: #1f3d1f;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.contact-right form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-right input,
+.contact-right textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-family: inherit;
+    color: #333;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-right input:focus,
+.contact-right textarea:focus {
+    border-color: rgb(16, 67, 16);
+    box-shadow: 0 0 0 3px rgba(16, 67, 16, 0.1);
+}
+
+.contact-right textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-right button {
+    background: rgb(16, 67, 16);
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.contact-right button:hover {
+    background: #1f3d1f;
+    transform: translateY(-2px);
+}
+
+/* ============ Contact Information Section ============ */
+.contact-page {
+    max-width: 1300px;
+    margin: 0 auto 70px;
+    padding: 0 20px;
+}
+
+.contact-page .container {
+    display: flex;
+    justify-content: center;
+}
+
+.contact {
+    background: #fff;
+    border-radius: 16px;
+    padding: 45px;
+    width: 100%;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.contact > h2 {
+    text-transform: capitalize;
+    font-size: 26px;
+    color: #1f3d1f;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.contact .info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.contact .info h3 {
+    text-transform: capitalize;
+    font-size: 16.5px;
+    color: #1f3d1f;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(16, 67, 16, 0.15);
+}
+
+.contact .info p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* ============ Emergency Section ============ */
+.emergency {
+    background: linear-gradient(135deg, #7a1f1f, #5c1616);
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.e-box {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.e-box h2 {
+    font-size: 30px;
+    color: #fff;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.e-text {
+    color: #ffd8d8;
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+.main-e {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 35px 20px;
+    margin-bottom: 40px;
+}
+
+.main-e .icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.main-e h1 {
+    font-size: 48px;
+    color: #fff;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.main-e p {
+    color: #ffd8d8;
+    font-size: 14px;
+}
+
+.e-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.e-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: left;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.e-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.e-card h3 {
+    text-transform: capitalize;
+    font-size: 17px;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.e-card p {
+    font-size: 13.5px;
+    color: #ffe5e5;
+    line-height: 1.8;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 992px) {
+    .geo {
+        grid-template-columns: 1fr;
+    }
+
+    #map {
+        min-height: 300px;
+    }
+
+    .contact .info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .e-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .geo > h1,
+    .contact-page h1 {
+        font-size: 26px;
+    }
+
+    .contact-right,
+    .contact {
+        padding: 28px 22px;
+    }
+
+    .contact .info {
+        grid-template-columns: 1fr;
+    }
+
+    .main-e h1 {
+        font-size: 36px;
+    }
+}
+       
+    </style>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ══ DESKTOP / STICKY NAVBAR ══ -->
+<header class="navbar">
+
+  <div class="logo">
+    <img src="images/image9-removebg-preview.png" alt="Logo">
+    <span>National Park</span>
+  </div>
+
+  <!-- Desktop nav -->
+  <nav>
+    <ul class="nav-links">
+
+      <li>
+        <a href="index.html">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+      </li>
+
+      <li>
+        <a href="about.html">
+          <i class="fa-solid fa-circle-info"></i> About
+        </a>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">
+          <i class="fa-solid fa-mountain-sun"></i> Parks ▾
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="kruger.html"><i class="fa-solid fa-location-dot"></i> Kruger</a></li>
+          <li><a href="serengeti.html"><i class="fa-solid fa-location-dot"></i> Serengeti</a></li>
+          <li><a href="masai_mara.html"><i class="fa-solid fa-location-dot"></i> Masai Mara</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">
+          <i class="fa-solid fa-paw"></i> Wildlife ▾
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="mammals.html"><i class="fa-solid fa-horse"></i> Mammals</a></li>
+          <li><a href="reptiles.html"><i class="fa-solid fa-dragon"></i> Reptiles</a></li>
+          <li><a href="birds.html"><i class="fa-solid fa-dove"></i> Birds</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="information.html">
+          <i class="fa-solid fa-circle-info"></i> Information
+        </a>
+      </li>
+
+      <li>
+        <a href="map.html">
+          <i class="fa-solid fa-map"></i> Site Map
+        </a>
+      </li>
+
+      <li>
+        <a href="contact.html">
+          <i class="fa-solid fa-phone"></i> Contact
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+
+  <a href="contact.html" class="nav-btn">
+    <i class="fa-solid fa-calendar-check"></i> Plan Visit
+  </a>
+
+  <!-- Hamburger (mobile only) -->
+  <button class="hamburger-btn" onclick="openSidebar()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+
+</header>
+
+<!-- ══ MOBILE SIDEBAR ══ -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="sidebar-header">
+    <div class="logo">
+      <img src="images/image9-removebg-preview.png" alt="Logo">
+      <span>National Park</span>
+    </div>
+    <button class="close-btn" onclick="closeSidebar()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <ul class="sidebar-links">
+
+    <li>
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+    </li>
+
+    <li>
+      <a href="about.html">
+        <i class="fa-solid fa-circle-info"></i> About
+      </a>
+    </li>
+
+    <li>
+      <a href="#" class="dropdown-parent" onclick="toggleSubMenu(this, event)">
+        <i class="fa-solid fa-mountain-sun"></i> Parks
+        <span class="arrow-icon">▾</span>
+      </a>
+      <ul class="sub-menu">
+        <li><a href="kruger.html"><i class="fa-solid fa-location-dot"></i> Kruger</a></li>
+        <li><a href="serengeti.html"><i class="fa-solid fa-location-dot"></i> Serengeti</a></li>
+        <li><a href="masai_mara.html"><i class="fa-solid fa-location-dot"></i> Masai Mara</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="#" class="dropdown-parent" onclick="toggleSubMenu(this, event)">
+        <i class="fa-solid fa-paw"></i> Wildlife
+        <span class="arrow-icon">▾</span>
+      </a>
+      <ul class="sub-menu">
+        <li><a href="mammals.html"><i class="fa-solid fa-horse"></i> Mammals</a></li>
+        <li><a href="reptiles.html"><i class="fa-solid fa-dragon"></i> Reptiles</a></li>
+        <li><a href="birds.html"><i class="fa-solid fa-dove"></i> Birds</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="information.html">
+        <i class="fa-solid fa-circle-info"></i> Information
+      </a>
+    </li>
+
+    <li>
+      <a href="map.html">
+        <i class="fa-solid fa-map"></i> Site Map
+      </a>
+    </li>
+
+    <li>
+      <a href="contact.html">
+        <i class="fa-solid fa-phone"></i> Contact
+      </a>
+    </li>
+
+  </ul>
+
+  <a href="contact.html" class="nav-btn">
+    <i class="fa-solid fa-calendar-check"></i> Plan Visit
+  </a>
+
+</aside>
+<h1 class="page-title">contact and location</h1>
+<section class="geo">
+    
+ <div id="map"></div>
+  <div class="contact-right">
+            <h2>send us a message</h2>
+            <form>
+                <input type="text" placeholder="Full Name" required>
+                <input type="text" placeholder="Email Address" required>
+                <input type="text" placeholder="Phone Number" required>
+                <textarea placeholder="Your Message" rows="6" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+         </section>
+    <section class="contact-page">
+        <h1>contact national park administration</h1>
+        <div class="container">
+            <div class="contact">
+                <h2>contact information</h2>
+                <div class="info">
+                    <h3>head office address </h3>
+                    <p>Main Entrance, Serengeti, Kruger & Masai Mara National Parks</p>
+                </div>
+                <div class="info">
+                    <h3>phone number</h3>
+                    <p>General Information: +1 300 578865</p>
+                    <p>Visitor Service: +1 553 8587898</p>
+                    <p>Fax: +84 7546 849087</p>
+                </div>
+                <div class="info">
+                    <h3>Email Address</h3>
+                    <p>General Inquries: Info@nationalparks.com</p>
+                    <p>Visitor Service: Info@nationalparks.com</p>
+                    <p>Wildlife Information: Info@nationalpark.com</p>
+                </div>
+                <div class="info">
+                    <h3>office hours</h3>
+                    <p>Monday to Friday: 9:00 AM - 5:00 PM</p>
+                    <P>Saturday: 9:00 AM - 1:00 PM</P>
+                    <P>Sunday: Closed</P>
+                    <p>Public Holidays: Closed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="emergency">
+        <div class="e-box">
+            <h2>🚨 Emergency Contacts</h2>
+            <p class="e-text">For emergencies within national parks, contact the relevant numbers immediately.</p>
+            <div class="main-e">
+                <span class="icon">📞</span>
+                <h1>112</h1>
+                <p>International Emergency Number (Available 24/7)</p>
+            </div>
+            <div class="e-grid">
+                <div class="e-card">
+                    <h3>Kruger national park</h3>
+                    <p>Park Rangers: +27 13 735 4000</p>
+        <p>Wildlife Rescue: +27 82 911 9110</p>
+        <p>Medical Emergency: +27 11 375 5911</p>
+                </div>
+                <div class="e-card">
+                    <h3>serengeti national park</h3>
+                 <p>Park Rangers: +255 27 250 3471</p>
+        <p>Wildlife Rescue: +255 754 777 777</p>
+        <p>Medical Emergency: +255 112</p>
+                </div>
+                <div class="e-card">
+                    <h3>Masai mara  national Reserve</h3>
+                    <p>Park Rangers: +254 20 237 9407</p>
+        <p>Wildlife Rescue: +254 722 157 414</p>
+        <p>Medical Emergency: +254 999</p>
+                    
+                </div>
+
+            </div>
+        </div>
+
+
+    </section>
+
+    <footer class="footer" id="footer1">
+<script src="footer.js"></script>
+</footer>
+<script>
+        navigator.geolocation.getCurrentPosition(function (geomap) {
+            let m = geomap.coords.latitude
+            let g = geomap.coords.longitude
+           
+
+            var map = L.map('map').setView([m, g], 13);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+            var marker = L.marker([m, g]).addTo(map);
+        })
+    </script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | National Park</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+
+.keys{
+    max-width: 1000px;
+    margin: 60px auto;
+    text-align: center;
+}
+.keys h2{
+    font-size: 35px;
+    color: #1f3d1f;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.facts-container{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.facts-cards{
+    background: #1f3d1f69;
+    border-radius: 14px;
+    padding: 25px 15px;
+    box-shadow: 0 8px 20px  rgba(128, 128, 128, 0.367) ;
+    transition: 0.3s ease;
+}
+.facts-cards:hover{
+    transform: translateY(-6px);
+}
+.fact-emoji{
+    font-size: 32px;
+    display: block;
+    margin-bottom: 10px;
+}
+.facts-cards h3{
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #1f3d1f;
+}
+.facts-cards p{
+    font-size: 15px;
+}
+      
+      .about{
+display:flex;
+gap:88px;
+padding:90px;
+text-align: center;
+      }
+      .about .right img{
+        width:430px;
+        height: 100%;
+border-radius:22px;
+box-shadow:0 12px 25px rgba(0,0,0,0.25);
+transition:0.4s;
+      }
+      .about .right img:hover{
+        transform: scale(1.1);
+      }
+      .about .left{
+        margin-top: 15%;
+      }
+      .about .left h2{
+        font-size:38px;
+color:#1f3d1f;
+margin-bottom:18px;
+text-transform: uppercase;
+      }
+      .green-line{
+        width: 100px;
+        height: 3px;
+        background: #1f3d1f;
+        margin: 0 auto 20px auto;
+        border-radius: 2px;
+      }
+      .about .left p{
+        font-size:17px;
+line-height:1.9;
+color:#214421d2;
+font-weight: bold;
+
+      }
+      .text h1{
+        text-align: center;
+        text-transform: capitalize;
+        color: #1f3d1f;
+        letter-spacing: 2px;
+        margin-top: 53px;
+      }
+       .line{
+         width: 90%;
+        height: 3px;
+        background: #1f3d1f;
+        margin: 0 auto 35px auto;
+        border-radius: 2px;
+        /* margin-bottom: 50px; */
+
+       }
+       .features{
+        max-width: 1100px;
+        margin: 70px auto;
+        text-align: center;
+       }
+       .features h2{
+        font-size: 32px;
+        color: #1f3d1f;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+       }
+       .container{
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 25px;
+       }
+       .feature-card{
+        background: #1f3d1f78;
+        border-radius: 16px;
+        padding: 25px 20px;
+        box-shadow: 0 8px 22px rgba(128, 128, 128, 0.367);
+        transition: 0.3s ease;
+       }
+       .feature-card:hover{
+        transform: translateY(-8px);
+       }
+       .feature-emoji{
+        font-size: 34px;
+        display: block;
+        margin-bottom: 12px;
+       }
+       .feature-card h3{
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: #1f3d1f;
+        text-transform: capitalize;
+       }
+       .feature-card p{
+        font-size: 15px;
+        line-height: 1.6;
+        color: black;
+       }
+       .green{
+         width: 90%;
+        height: 3px;
+        background: #1f3d1f;
+        margin: 0 auto 35px auto;
+        border-radius: 2px;
+       }
+       .hero{
+        position: relative;
+        height: 80vh;
+        overflow: hidden;
+       }
+       .hero-video{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+       }
+       .video-overlay{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0000006c;
+        z-index: 1;
+       }
+       .hero-content{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        text-align: center;
+        color: white;
+
+    }
+    .hero-content h1{
+        text-transform: capitalize;
+    }
+    .hero-content p{
+        font-size: 16px;
+        font-weight: bold;
+    }
+    .gallery-section {
+  max-width: 1100px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+.gallery-section h2 {
+  font-size: 28px;
+  color: #2e7d32;
+  margin-bottom: 10px;
+  
+}
+
+.gallery-sub {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Scroll Container */
+.scroll-gallery {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 10px 5px 20px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar (optional) */
+.scroll-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cards */
+.gallery-card {
+  min-width: 280px;
+  flex-shrink: 0;
+  scroll-snap-align: center;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+  transition: 0.3s;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Images */
+.gallery-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.gallery-sub{
+    font-weight: bold;
+}
+
+.geo-section{
+    max-width: 1100px;
+    margin: 70px auto;
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center;
+    background: #1f3d1f6c;
+    box-shadow: 0px 8px 25px rgba(128, 128, 128, 0.422);
+}
+.geo-section h2{
+    margin-bottom: 10px;
+    font-size: 28px;
+    color: #1f3d1f;
+    text-transform: capitalize;
+    letter-spacing: 2px;
+}
+.greeen{
+     width: 90%;
+        height: 3px;
+        background: #1f3d1f;
+        margin: 0 auto 35px auto;
+        border-radius: 2px;
+
+}
+.geo-cards{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.geo-card{
+    flex: 1;
+    min-width: 280px;
+    background: #0000005a;
+    border-radius: 12px;
+    padding: 25px 20px;
+    transition: 0.3s;
+    text-align: left;
+}
+.geo-card:hover{
+    transform: translateY(-6px);
+
+}
+.card-title{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+
+}
+.geo-card h3{
+    font-size: 20px;
+    color: #1f3d1f;
+    margin: 0 ;
+}
+.geo-card ul{
+    /* list-style: none; */
+    padding-left: 0;
+
+}
+.geo-card ul li{
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+.location-section{
+     max-width: 1100px;
+    margin: 80px auto;
+    padding: 40px;
+    border-radius: 14px;
+    text-align: center;
+    /* background: #1f3d1f6c; */
+    /* box-shadow: 0px 8px 25px rgba(128, 128, 128, 0.422); */
+
+}
+.location-section h2{
+    font-size: 28px;
+    color: #1f3d1f;
+    margin-bottom: 30px;
+}
+.location-wrapper{
+    display: flex;
+    gap: 30px;
+    align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+}
+.image{
+    flex: 1;
+    min-width: 280px;
+}
+.image img{
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px #6666669a;
+}
+.location-info{
+    flex: 1;
+    min-width: 280px;
+    text-align: left;
+}
+.location-info ul{
+    list-style: none;
+    padding-left: 0;
+}
+.location-info ul li{
+    font-size: 16px;
+    margin-bottom: 12px;
+    /* color: #1f3d1f; */
+    display: flex;
+    align-items: center;gap: 8px;
+}
+
+.status-list{
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.status-list li{
+    background: #1f3d1f60;
+    margin: 10px 0;
+    padding: 12px 18px;
+    border-left: 5px solid rgba(5, 42, 5, 0.707);
+    border-radius: 8px;
+    font-size: 16px;
+    color: black;
+
+}
+.main h2{
+    margin-bottom: 10px;
+    font-size: 36px;
+    color: #1f3d1f;
+    text-transform: capitalize;
+    /* letter-spacing: 2px; */
+    padding-left: 4%;
+    /* box-shadow: 0 14px 6px rgba(128, 128, 128, 0.42); */
+}
+.liine{
+ width: 90%;
+        height: 3px;
+        background: #1f3d1f;
+        margin: 0 auto 35px auto;
+        border-radius: 2px;
+}
+.sub{
+    margin-bottom: 5px;
+    font-size: 30px;
+    color: #1f3d1f;
+    text-transform: capitalize;
+    letter-spacing: 2px;
+    text-align: left;
+    margin-left: 19%;
+}
+.protected-bg{
+    background: #1f3d1f4b;
+    padding: 40px 20px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+    max-width: 1000px;
+    margin: 0 auto 50px;
+}
+.cards-row{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+    /* margin: 50px; */
+}
+.card{
+    background: white;
+    width: 300px;
+    height: 300px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px grey;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+}
+.card:hover{
+    transform: translateY(-7px);
+
+}
+.card h4{
+    margin-bottom: 10px;
+    color: #1f3d1f;
+    font-size: 18px;
+}
+.card .list{
+    list-style: disc;
+    padding-left: 10px;
+    margin: 0;
+}
+.card .list li{
+    font-size: 14px;
+    margin:5px 0;
+    /* line-height: 1.5; */
+    /* color: green ; */
+}
+/* .quick-section{
+    background: #1f3d1f4a;
+    padding: 60px 20px;
+} */
+.container{
+    max-width: 1100px;
+    margin: auto;
+}
+.mainn{
+    text-align: center;
+    font-size: 36px;
+    /* color: #1f3d1f; */
+    margin: 10px;
+    text-transform: uppercase;
+    color: #1f3d1f;
+}
+.quick-section{
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px gray;
+}
+
+.quick-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+.quick-title h3{
+    margin-bottom: 2%;
+    text-transform: capitalize;
+    font-size: 19px;
+    margin-bottom: 5%;
+    padding-left: 6%;
+    color: #1f3d1f;
+   
+}
+.quick-cards{
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.3s ease;
+}
+.quick-cards:hover{
+    transform: translateY(-5px);
+}.card-title{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+
+}
+.card-title i{
+    font-size: 22px;
+    color: #2e7d32;
+}
+.quick-cards ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+.quick-cards ul li{
+    padding-left: 20px;
+    position: relative;
+}
+.quick-cards ul li::before{
+    content: ".";
+    position: absolute;
+    left: 0;
+    font-size: 20px;
+    line-height: 1;
+}
+/* ================= RESPONSIVE ================= */
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 992px){
+
+/* Hero */
+.hero{
+    height:70vh;
+}
+
+.hero-content h1{
+    font-size:28px;
+}
+
+.hero-content p{
+    font-size:15px;
+}
+
+
+/* About */
+.about{
+    flex-direction:column;
+    padding:50px 30px;
+    gap:40px;
+}
+
+.about .left{
+    margin-top:0;
+}
+
+.about .right img{
+    width:80%;
+    height:auto;
+}
+
+
+/* Facts */
+.facts-container{
+    grid-template-columns:repeat(2,1fr);
+    padding:20px;
+}
+
+
+/* Features */
+.container{
+    grid-template-columns:repeat(2,1fr);
+}
+
+
+/* Geography */
+
+
+/* Protected cards */
+.cards-row{
+    flex-direction:column;
+    align-items:center;
+}
+
+
+/* Quick */
+.quick-section{
+    margin:30px 20px;
+}
+
+}
+/* ===== MEDIA QUERIES ===== */
+
+@media (max-width: 768px) {
+
+    .geo-section {
+        padding: 20px;
+        margin: 30px auto;
+    }
+
+    .geo-section h2 {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    .geo-cards {
+        flex-direction: column;
+    }
+
+    .geo-card {
+        min-width: 100%;
+    }
+
+    /* YEH HAI MAIN FIX — location wrapper */
+    .location-wrapper {
+        flex-direction: column;  /* map upar, text neeche */
+        align-items: stretch;
+    }
+
+    .image {
+        min-width: 100%;
+    }
+
+    .location-info {
+        min-width: 100%;
+        margin-top: 15px;
+    }
+
+    .location-section {
+        padding: 20px;
+        margin: 30px auto;
+    }
+
+    .location-section h2 {
+        font-size: 20px;
+    }
+
+    .location-info ul li {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .geo-section h2,
+    .location-section h2 {
+        font-size: 17px;
+    }
+
+    .geo-card h3 {
+        font-size: 17px;
+    }
+
+    .geo-card ul li,
+    .location-info ul li {
+        font-size: 13px;
+    }
+}
+
+
+
+
+@media (max-width:600px){
+
+/* Hero */
+.hero{
+    height:65vh;
+}
+
+.hero-content{
+    width:90%;
+}
+
+.hero-content h1{
+    font-size:22px;
+}
+
+.hero-content p{
+    font-size:13px;
+}
+
+
+/* Heading */
+.text h1{
+    font-size:25px;
+}
+
+
+/* About */
+.about{
+    padding:30px 15px;
+}
+
+.about .right img{
+    width:100%;
+}
+
+.about .left h2{
+    font-size:26px;
+}
+
+.about .left p{
+    font-size:15px;
+}
+
+
+/* Key Facts */
+
+.facts-container{
+    grid-template-columns:1fr;
+}
+
+.keys h2{
+    font-size:28px;
+}
+
+
+/* Features */
+
+.features{
+    margin:40px 15px;
+}
+
+.features h2{
+    font-size:26px;
+}
+
+.container{
+    grid-template-columns:1fr;
+}
+
+
+/* Gallery */
+
+.gallery-section{
+    margin:50px 15px;
+}
+
+.gallery-card{
+    min-width:250px;
+}
+
+
+/* Geo */
+
+.geo-section h2{
+    font-size:23px;
+}
+
+.geo-card{
+    min-width:100%;
+}
+
+
+/* Map */
+
+.image img{
+    width:100%;
+}
+
+
+/* Main conservation */
+
+.main h2{
+    font-size:26px;
+    padding-left:10px;
+}
+
+.protected-bg{
+    padding:25px 15px;
+}
+
+.card{
+    width:100%;
+    height:auto;
+}
+
+
+/* Quick information */
+
+.mainn{
+    font-size:28px;
+}
+
+.quick-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+    </style>
+ 
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ══ DESKTOP / STICKY NAVBAR ══ -->
+<header class="navbar">
+
+  <div class="logo">
+    <img src="images/image9-removebg-preview.png" alt="Logo">
+    <span>National Park</span>
+  </div>
+
+  <!-- Desktop nav -->
+  <nav>
+    <ul class="nav-links">
+
+      <li>
+        <a href="index.html">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+      </li>
+
+      <li>
+        <a href="about.html">
+          <i class="fa-solid fa-circle-info"></i> About
+        </a>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">
+          <i class="fa-solid fa-mountain-sun"></i> Parks ▾
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="kruger.html"><i class="fa-solid fa-location-dot"></i> Kruger</a></li>
+          <li><a href="serengeti.html"><i class="fa-solid fa-location-dot"></i> Serengeti</a></li>
+          <li><a href="masai_mara.html"><i class="fa-solid fa-location-dot"></i> Masai Mara</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">
+          <i class="fa-solid fa-paw"></i> Wildlife ▾
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="mammals.html"><i class="fa-solid fa-horse"></i> Mammals</a></li>
+          <li><a href="reptiles.html"><i class="fa-solid fa-dragon"></i> Reptiles</a></li>
+          <li><a href="birds.html"><i class="fa-solid fa-dove"></i> Birds</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="information.html">
+          <i class="fa-solid fa-circle-info"></i> Information
+        </a>
+      </li>
+
+      <li>
+        <a href="map.html">
+          <i class="fa-solid fa-map"></i> Site Map
+        </a>
+      </li>
+
+      <li>
+        <a href="contact.html">
+          <i class="fa-solid fa-phone"></i> Contact
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+
+  <a href="contact.html" class="nav-btn">
+    <i class="fa-solid fa-calendar-check"></i> Plan Visit
+  </a>
+
+  <!-- Hamburger (mobile only) -->
+  <button class="hamburger-btn" onclick="openSidebar()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+
+</header>
+
+<!-- ══ MOBILE SIDEBAR ══ -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="sidebar-header">
+    <div class="logo">
+      <img src="images/image9-removebg-preview.png" alt="Logo">
+      <span>National Park</span>
+    </div>
+    <button class="close-btn" onclick="closeSidebar()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <ul class="sidebar-links">
+
+    <li>
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+    </li>
+
+    <li>
+      <a href="about.html">
+        <i class="fa-solid fa-circle-info"></i> About
+      </a>
+    </li>
+
+    <li>
+      <a href="#" class="dropdown-parent" onclick="toggleSubMenu(this, event)">
+        <i class="fa-solid fa-mountain-sun"></i> Parks
+        <span class="arrow-icon">▾</span>
+      </a>
+      <ul class="sub-menu">
+        <li><a href="kruger.html"><i class="fa-solid fa-location-dot"></i> Kruger</a></li>
+        <li><a href="serengeti.html"><i class="fa-solid fa-location-dot"></i> Serengeti</a></li>
+        <li><a href="masai_mara.html"><i class="fa-solid fa-location-dot"></i> Masai Mara</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="#" class="dropdown-parent" onclick="toggleSubMenu(this, event)">
+        <i class="fa-solid fa-paw"></i> Wildlife
+        <span class="arrow-icon">▾</span>
+      </a>
+      <ul class="sub-menu">
+        <li><a href="mammals.html"><i class="fa-solid fa-horse"></i> Mammals</a></li>
+        <li><a href="reptiles.html"><i class="fa-solid fa-dragon"></i> Reptiles</a></li>
+        <li><a href="birds.html"><i class="fa-solid fa-dove"></i> Birds</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="information.html">
+        <i class="fa-solid fa-circle-info"></i> Information
+      </a>
+    </li>
+
+    <li>
+      <a href="map.html">
+        <i class="fa-solid fa-map"></i> Site Map
+      </a>
+    </li>
+
+    <li>
+      <a href="contact.html">
+        <i class="fa-solid fa-phone"></i> Contact
+      </a>
+    </li>
+
+  </ul>
+
+  <a href="contact.html" class="nav-btn">
+    <i class="fa-solid fa-calendar-check"></i> Plan Visit
+  </a>
+
+</aside>
+
+
+   
+<section class="hero">
+    <video autoplay muted loop class="hero-video" src="images/81764-577427915_tiny.mp4"></video>
+    <div class="video-overlay"></div>
+    <div class="hero-content">
+        <h1>welcome to kruger national park</h1>
+        <p>Experience the wild heart of Africa — where nature comes alive</p>
+    </div>
+     </section>
+<div class="text">
+    <h1>about kruger national park</h1>
+</div>
+<div class="about">
+    <div class="left">
+        <h2>introduction</h2>
+        <div class="green-line"></div>
+       <p>Kruger National Park is one of Africa’s largest and most renowned wildlife reserves, located in north-eastern South Africa. Established in 1898, the park is celebrated for its remarkable biodiversity and vast savanna landscapes. It is home to the famous “Big Five” — lion, leopard, elephant, rhinoceros, and buffalo — along with hundreds of bird species and diverse plant life. Kruger offers visitors unforgettable safari experiences while playing a vital role in conservation, research, and the protection of natural ecosystems for future generations.</p>
+    </div>
+    <div class="right">
+        <img src="images/a1.jpeg" alt="">
+    </div>
+</div>
+<section class="keys">
+    <h2>📌 key facts</h2>
+    <div class="line"></div>
+    <div class="facts-container">
+        <div class="facts-cards">
+            <span class="fact-emoji">📏</span>
+            <h3>area</h3>
+            <p>19,485 km²</p>
+        </div>
+         <div class="facts-cards">
+            <span class="fact-emoji">🏛️</span>
+            <h3>established</h3>
+            <p>1898</p>
+        </div>
+         <div class="facts-cards">
+            <span class="fact-emoji">📍</span>
+            <h3>location</h3>
+            <p>North-eastern South Africa</p>
+        </div>
+         <div class="facts-cards">
+            <span class="fact-emoji">🌤️</span>
+            <h3>climate</h3>
+            <p>Subtropical - hot summers, mild winters</p>
+        </div>
+    </div>
+</section>
+<section class="features">
+    <h2>⭐Famous features</h2>
+    <div class="green"></div>
+    <div class="container">
+        <div class="feature-card">
+            <span class="feature-emoji">🦁</span>
+            <h3>big five wildlife</h3>
+            <p>Kruger is famous for the “Big Five” — lion, leopard, elephant,
+        rhinoceros, and buffalo — making it one of the best safari
+        destinations in the world.</p>
+        </div>
+         <div class="feature-card">
+            <span class="feature-emoji">🌿</span>
+            <h3>Vast Savanna Landscapes</h3>
+            <p>The park features wide open plains, acacia trees, and scenic
+        viewpoints that showcase the natural beauty of African wilderness.</p>
+        </div>
+         <div class="feature-card">
+            <span class="feature-emoji">🏞️</span>
+            <h3>Rivers & Waterholes</h3>
+            <p>Kruger is crossed by major rivers and natural waterholes where
+        animals gather, offering perfect wildlife viewing opportunities.</p>
+        </div>
+         <div class="feature-card">
+            <span class="feature-emoji">🚙</span>
+            <h3>Safari Experiences</h3>
+            <p>Visitors can enjoy guided game drives and self-drive safaris,
+        creating unforgettable adventures in a natural habitat.</p>
+        </div>
+
+    </div>
+</section>
+<section class="gallery-section">
+  <h2>📸 Safari Moments</h2>
+  <p class="gallery-sub">A visual journey through the wild beauty of Kruger National Park</p>
+
+  <div class="scroll-gallery">
+
+    <div class="gallery-card">
+      <img src="images/aa1.jpeg" alt="Lion in Kruger">
+    </div>
+
+    <div class="gallery-card">
+      <img src="images/aa2.jpeg" alt="Elephants in Kruger">
+    </div>
+
+    <div class="gallery-card">
+      <img src="images/aa3.jpeg" alt="Safari Jeep Experience">
+    </div>
+
+    <div class="gallery-card">
+      <img src="images/aa4.jpeg" alt="zebra">
+    </div>
+
+    <div class="gallery-card">
+      <img src="images/aa5.jpeg" alt="leopard">
+    </div>
+     <div class="gallery-card">
+      <img src="images/aa6.jpeg" alt="giraffe">
+    </div>
+     <div class="gallery-card">
+      <img src="images/aa7.jpeg" alt="birds">
+    </div>
+  </div>
+</section>
+<section class="geo-section">
+    <h2>📍 geography and location</h2>
+    <div class="greeen"></div>
+    <div class="geo-cards">
+    <div class="geo-card">
+        <div class="card-title">
+            <h3>🌐 coordinates</h3>
+        </div>
+        <ul>
+            <li><strong>Latitude: </strong> 23.9884° S</li>
+            <li><strong>Longitude: </strong> 31.5547° E</li>
+            <li><strong>Altitude: </strong> 200-840 m above sea level</li>
+        </ul>
+    </div>
+     <div class="geo-card">
+        <div class="card-title">
+            <h3>🚗 How to reach</h3>
+        </div>
+        <ul>
+            <li><strong>By Road:</strong> From Johannesburg or Nelspruit</li>
+            <li><strong>Distance:</strong> 400 km from Johannesburg</li>
+            <li><strong>Nearest Town:</strong> Nelspruit (Mbombela)</li>
+        </ul>
+    </div>
+     <div class="geo-card">
+        <div class="card-title">
+            <h3>🏞️ Terrain</h3>
+        </div>
+        <ul>
+            <li>Open savanna grasslands</li>
+            <li>Dense bushveld and woodlands</li>
+            <li>River systems and watercourses</li>
+            <li>Rolling plains and gentle hills</li>
+            <li>Rocky outcrops and dry riverbeds</li>
+        </ul>
+    </div>
+    </div>
+    <div class="location-section">
+        <h2>kruger national park location</h2>
+        <div class="location-wrapper">
+            <div class="image">
+                <img src="images/map.jpeg" alt="">
+            </div>
+            <div class="location-info">
+                <ul>
+                    <li><strong>Province:</strong> Limpopo & Mpumalanga, South Africa</li>
+                    <li><strong>Districts:</strong> Mopani & Ehlanzeni</li>
+                    <li><strong>Coordinates:</strong>  25.4333° N, 65.5167° E</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="main">
+    <h2>🛡️ Conservation Status</h2>
+    <div class="liine"></div>
+    <div class="protected-bg">
+    <div class="sub">
+        <h3>protected status</h3>
+         </div>
+   
+             <ul class="status-list">
+            <li><strong>Category: </strong> National Protected Area</li>
+            <li><strong>Managed By: </strong> Wildlife & Environmental Conservation Authority</li>
+            <li><strong>Conservation Status: </strong> Biodiversity Protection, Habitat Restoration & Sustainable Tourism</li>
+        </ul>
+        <div class="cards-row">
+            <div class="card">
+                <h4>🌿 Flora</h4>
+                <ul class="list">
+                    <li>Acacia species – common in savanna regions</li>
+    <li>Baobab trees – iconic large trunk trees</li>
+    <li>Marula trees – provide fruits for wildlife</li>
+    
+    <li>Wildflowers – seasonal bloom enhancing biodiversity</li>
+                </ul>
+            </div>
+             <div class="card">
+                <h4>🐾 Fauna</h4>
+                <ul class="list">
+                    <li>Lions – top predators in the park</li>
+    <li>Elephants – large herbivores shaping the landscape</li>
+    <li>Leopards – elusive nocturnal hunters</li>
+    
+    <li>Bird species – including eagles, vultures,  hornbills</li>
+                </ul>
+            </div>
+             <div class="card">
+                <h4>⚠️ threats</h4>
+                <ul class="list">
+                    <li>Habitat loss due to human expansion</li>
+    <li>Illegal poaching and hunting</li>
+    <li>Climate change affecting rainfall and vegetation</li>
+    
+    <li>Human-wildlife conflicts around park borders</li>
+                </ul>
+                </div>
+                
+            </div>
+        </div>
+        
+</section>
+        <h2 class="mainn">quick information</h2>
+
+<section class="quick-section">
+
+    <div class="quick-grid">
+        
+        <!-- <h2 class="mainn">quick information</h2> -->
+
+        <div class="quick-card">
+            <div class="quick-title">
+                <i class="fa-solid fa-calender-days"></i>
+               
+                <h3> best time for visit</h3>
+                  </div>
+                <ul>
+                    <li>July to October -  Migration season</li>
+                    <li>January to February -  Dry & Sunny</li>
+                    <li>Temperature: 12°C – 30°C</li>
+          <li>Avoid heavy rains (March to May)</li>
+                </ul>
+            </div>
+             <div class="quick-card">
+            <div class="quick-title">
+                <i class="fa-solid fa-calender-days"></i>
+                <h3> entry information</h3>
+                  </div>
+                <ul>
+                    <li>Adults: USD 70 (Non-residents)  </li>
+                    <li>Children: USD 40</li>
+          <li>Open: 6:00 AM to 6:00 PM</li>
+          <li>Safari vehicles allowed</li>
+                </ul>
+            </div>
+             <div class="quick-card">
+            <div class="quick-title">
+                <i class="fa-solid fa-calender-days"></i>
+                
+                <h3>contact park office</h3>
+                  </div>
+                <ul>
+                    <li>Phone: +254 20 2379407</li>
+                    <li>Email: inf0@masaimara.go.ke</li>
+          <li>Narok Country, Kenya</li>
+          <li>Office Hours: 9:00 AM - 5:00PM</li>
+                </ul>
+            </div>
+    </div>
+            
+
+</section>
+        
+<footer class="footer" id="footer1">
+<script src="footer.js"></script>
+</footer>
+<script src="script.js"></script>
+
+
+</body>
+</html>

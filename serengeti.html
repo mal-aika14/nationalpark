@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <style>
+        body {
+            overflow-x: hidden;
+        }
+
+      
+        .banner {
+            background-image: url(images/serengeti.jpeg);
+            height: 100vh;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .ooverlay {
+            background: #00000056;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* color: rgba(12, 55, 12, 0.932); */
+            color: white;
+        }
+
+        .ooverlay h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .ooverlay h2 {
+            font-size: 20px;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        .info {
+            padding: 60px 20px;
+            background: rgba(12, 48, 12, 0.33);
+
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: stretch;
+        }
+
+        .text {
+            flex: 2;
+
+
+        }
+
+        .h1 {
+            font-size: 32px;
+            color: rgba(11, 71, 11, 0.845);
+            margin-top: 13%;
+            text-transform: uppercase;
+        }
+
+        .text p {
+            font-size: 16px;
+            line-height: 1.7;
+            font-weight: bold;
+            /* margin-bottom: 3%; */
+            margin-top: 4%;
+        }
+
+        .facts {
+            flex: 1;
+            background: rgba(10, 64, 10, 0.541);
+            padding: 25px;
+            border-radius: 14px;
+            height: fit-content;
+            box-shadow: 0 10px 25px rgba(128, 128, 128, 0.396);
+            margin-top: 5%;
+        }
+
+        .facts h3 {
+            margin-bottom: 15px;
+            color: white;
+            font-size: 22px;
+            text-transform: uppercase;
+        }
+
+        .facts ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .facts li {
+            font-size: 15px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgb(6, 70, 6);
+            color: white;
+        }
+
+        .about {
+            display: flex;
+            gap: 88px;
+            padding: 90px;
+            /* align-items:center; */
+            text-align: center;
+            /* margin-top: 30px; */
+            /* flex-wrap:wrap; */
+        }
+
+        .about video {
+            width: 430px;
+            border-radius: 22px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+            transition: 0.4s;
+            height: 550px;
+            object-fit: cover;
+            /* height: 430px; */
+        }
+
+        .about video:hover {
+            transform: scale(1.1);
+        }
+
+        .about-text {
+            max-width: 600px;
+            margin-top: 11%;
+        }
+
+        .about-text h2 {
+            font-size: 38px;
+            color: #1f3d1f;
+            margin-bottom: 25px;
+            text-transform: capitalize;
+        }
+
+        .about-text p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #214421d2;
+            font-weight: bold;
+            /* margin-top: 50px; */
+        }
+
+        .wildlife {
+            padding: 60px 20px;
+            margin: auto;
+            max-width: 1100px;
+            /* background: rgba(10, 68, 10, 0.333); */
+
+        }
+
+        .wildlife h2 {
+            font-size: 39px;
+            text-transform: capitalize;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            color: rgb(6, 66, 6);
+            text-align: center;
+        }
+
+        .green-line {
+            width: 100%;
+            height: 3px;
+            background-color: rgb(6, 65, 6);
+            margin: 10px 0 20px 0;
+            border-radius: 5px;
+        }
+
+      
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .wild-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px rgba(113, 107, 107, 0.363);
+        }
+
+        .wild-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .wild-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .btn-reptiles {
+            display: inline-block;
+            padding: 8px 8px;
+            font-size: 14px;
+            color: white;
+            background: #1f3d1f9c;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            /* text-align: center; */
+        }
+
+        .btn-reptiles:hover {
+            transform: translateY(-4px);
+        }
+
+        .button {
+            text-align: center;
+            margin-top: 4%;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .content h3 {
+            font-size: 23px;
+            text-transform: capitalize;
+            /* letter-spacing: 2px; */
+            /* margin-bottom: 5px; */
+            color: rgb(6, 66, 6);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: black;
+        }
+
+        .content strong {
+            /* color: green; */
+            font-weight: bold;
+            font-size: 17px;
+        }
+.category {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.category h2 {
+    text-transform: capitalize;
+    font-size: 36px;
+    color: #1f3d1f;
+    font-weight: 700;
+    margin-bottom: 45px;
+}
+
+.category-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.category-card {
+    background: #fff;
+    border-radius: 16px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+
+.category-card .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 30px 20px;
+}
+
+.category-card .card-header .icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 67, 16, 0.1);
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.category-card .card-header h3 {
+    text-transform: capitalize;
+    font-size: 19px;
+    color: #1f3d1f;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.category-card ul {
+    list-style: none;
+    padding: 5px 30px 30px;
+}
+
+.category-card ul li {
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.category-card ul li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Bold the animal name before the em dash */
+.category-card ul li {
+    position: relative;
+}
+       .facilities {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.facilities h2 {
+    text-transform: capitalize;
+    font-size: 34px;
+    color: #1f3d1f;
+    font-weight: 700;
+}
+
+.green-line {
+    width: 90px;
+    height: 3px;
+    background: rgb(16, 67, 16);
+    margin: 14px auto 45px;
+    border-radius: 2px;
+}
+
+.facilities-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.facility-card {
+    background: #fff;
+    border-radius: 16px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.facility-card .card-header {
+    padding: 30px 35px 10px;
+}
+
+.facility-card .card-header h3 {
+    text-transform: capitalize;
+    font-size: 25px;
+    color: #1f3d1f;
+    font-weight: 700;
+}
+
+.facility-card ul {
+    list-style: none;
+    padding: 15px 35px 35px;
+}
+
+.facility-card ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.facility-card ul li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.facility-card ul li .i {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 67, 16, 0.1);
+    color: rgb(16, 67, 16);
+    border-radius: 50%;
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+.facility-card ul li strong {
+    color: #1f3d1f;
+    margin-right: 4px;
+}
+
+
+        .list-icon {
+            font-size: 18px;
+            margin-top: 2px;
+        }
+
+       .info-section {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.info-section h2 {
+    text-transform: capitalize;
+    font-size: 34px;
+    color: #1f3d1f;
+    font-weight: 700;
+    margin-bottom: 45px;
+}
+
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.info-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Header replacing the grey box */
+.info-card .cards {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #1f3d1f, rgb(16, 67, 16));
+    padding: 30px 28px;
+}
+
+.info-card .cards .ii {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    font-size: 19px;
+    color: #fff;
+}
+
+.info-card .cards h3 {
+    text-transform: capitalize;
+    font-size: 21px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.info-card ul li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 14.5px;
+    color: #444;
+    line-height: 1.6;
+}
+
+.info-card ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 9px;
+    height: 9px;
+    background: rgb(16, 67, 16);
+    border-radius: 50%;
+}
+
+.info-card ul li strong {
+    color: #1f3d1f;
+}
+
+
+        .hunza-section {
+            /* max-width: 1100px; */
+            margin: auto;
+            /* padding: 10px 10px; */
+            padding-left: 25px;
+
+        }
+
+        .hunza-section h2 {
+            font-size: 32px;
+            color: rgb(8, 78, 8);
+            text-align: center;
+            text-transform: capitalize;
+        }
+
+        .line {
+            width: 90%;
+            height: 4px;
+            margin: 12px auto 20px;
+            background-color: rgb(17, 63, 17);
+            border-radius: 10px;
+        }
+
+      
+.hunza-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hunza-section h2 {
+            text-transform: uppercase;
+            font-size: 32px;
+            color: #1f3d1f;
+            letter-spacing: 1px;
+        }
+
+        .line {
+            width: 70px;
+            height: 3px;
+            background: rgb(16, 67, 16);
+            margin: 12px auto 40px;
+        }
+
+        .hunza-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 260px;
+            gap: 14px;
+            max-width: 1300px;
+            margin: 0 auto;
+            z-index: 1;
+            position: relative;
+        }
+
+        .hunza-card {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .hunza-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+
+        }
+
+        .hunza-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .hunza-card .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.05) 65%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .hunza-card:hover .overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hunza-card .overlay h3 {
+            font-size: 19px;
+            text-transform: capitalize;
+            margin-bottom: 6px;
+        }
+
+        .hunza-card .overlay p {
+            font-size: 13.5px;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .geo-wrap {
+    padding: 70px 20px;
+    text-align: center;
+    background: #f7f8f5;
+}
+
+.geo-title {
+    text-transform: uppercase;
+    font-size: 34px;
+    color: #1f3d1f;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.geo-line {
+    width: 70px;
+    height: 3px;
+    background: rgb(16, 67, 16);
+    margin: 14px auto 45px;
+    border-radius: 2px;
+}
+
+.geo-container {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 25px;
+    max-width: 1300px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+/* ---------- Left Card ---------- */
+.geo-left {
+    background: #fff;
+    border-radius: 16px;
+    padding: 45px 40px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.geo-left h3 {
+    font-size: 26px;
+    color: #1f3d1f;
+    text-transform: capitalize;
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+.geo-left > p {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+.geo-left ol {
+    list-style: none;
+    padding: 0;
+    counter-reset: geo-counter;
+}
+
+.geo-left ol li {
+    counter-increment: geo-counter;
+    position: relative;
+    padding-left: 50px;
+    margin-bottom: 26px;
+    line-height: 1.6;
+}
+
+.geo-left ol li:last-child {
+    margin-bottom: 0;
+}
+
+.geo-left ol li::before {
+    content: counter(geo-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 34px;
+    height: 34px;
+    background: rgb(16, 67, 16);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.geo-left ol li strong {
+    display: block;
+    font-size: 16.5px;
+    color: #1f3d1f;
+    margin-bottom: 4px;
+    text-transform: capitalize;
+}
+
+.geo-left ol li {
+    color: #555;
+    font-size: 14.5px;
+}
+
+/* ---------- Right Card ---------- */
+.geo-right {
+    background: #8fa38f;
+    border-radius: 16px;
+    padding: 45px 40px;
+    text-align: left;
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.geo-right h3 {
+    font-size: 26px;
+    text-transform: capitalize;
+    margin-bottom: 28px;
+    font-weight: 700;
+    color: #1f3d1f;
+}
+
+.geo-right ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.geo-right ul li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.geo-right ul li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.geo-right ul li i {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    font-size: 15px;
+    color: #1f3d1f;
+}
+
+.geo-right ul li strong {
+    color: #1f3d1f;
+}
+
+.download-section {
+    max-width: 1300px;
+    margin: 50px auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 55px 40px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.download-section h2 {
+    text-transform: capitalize;
+    font-size: 30px;
+    color: #1f3d1f;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.download-section .divider {
+    width: 90px;
+    height: 3px;
+    background: rgb(16, 67, 16);
+    margin: 14px auto 30px;
+    border-radius: 2px;
+}
+
+.download-section > p {
+    font-size: 15.5px;
+    color: #555;
+    max-width: 650px;
+    margin: 0 auto 35px;
+    line-height: 1.6;
+}
+
+.download-section .button {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.download-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgb(16, 67, 16);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 16px 28px;
+    border-radius: 10px;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(16, 67, 16, 0.15);
+}
+
+.download-btn i {
+    font-size: 16px;
+}
+
+.download-btn:hover {
+    background: #1f3d1f;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(16, 67, 16, 0.25);
+}
+
+.download-section .note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #777;
+}
+
+.download-section .note i {
+    color: rgb(16, 67, 16);
+    font-size: 15px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .download-section {
+        padding: 40px 25px;
+    }
+
+    .download-section .button {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .download-btn {
+        justify-content: center;
+    }
+
+    .download-section h2 {
+        font-size: 24px;
+    }
+}
+       
+           
+
+/* ── TABLET (max 1024px) ── */
+@media (max-width: 1024px) {
+
+    /* About section */
+    .about {
+        flex-direction: column;
+        align-items: center;
+        padding: 50px 30px;
+        gap: 40px;
+    }
+
+    .about video {
+        width: 100%;
+        height: 380px;
+    }
+
+    .about-text {
+        max-width: 100%;
+        margin-top: 0;
+    }
+
+    
+    /* Category cards: 2 columns */
+    .category-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Info cards: 2 columns */
+    .info-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Geo container */
+    .geo-container {
+        flex-direction: column;
+    }
+
+    /* Download section */
+    .download-section {
+        margin: 40px auto;
+    }
+}
+
+.facilities {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.facilities h2 {
+    text-transform: capitalize;
+    font-size: 34px;
+    color: #1f3d1f;
+    font-weight: 700;
+}
+
+.green-line {
+    width: 90px;
+    height: 3px;
+    background: rgb(16, 67, 16);
+    margin: 14px auto 45px;
+    border-radius: 2px;
+}
+
+.facilities-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.facility-card {
+    background: #fff;
+    border-radius: 16px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.facility-card .card-header {
+    padding: 30px 35px 10px;
+}
+
+.facility-card .card-header h3 {
+    text-transform: capitalize;
+    font-size: 25px;
+    color: #1f3d1f;
+    font-weight: 700;
+}
+
+.facility-card ul {
+    list-style: none;
+    padding: 15px 35px 35px;
+}
+
+.facility-card ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.facility-card ul li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.facility-card ul li .i {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 67, 16, 0.1);
+    color: rgb(16, 67, 16);
+    border-radius: 50%;
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+.facility-card ul li strong {
+    color: #1f3d1f;
+    margin-right: 4px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .facilities-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .facilities h2 {
+        font-size: 26px;
+    }
+
+    .facility-card .card-header {
+        padding: 25px 22px 8px;
+    }
+
+    .facility-card ul {
+        padding: 10px 22px 25px;
+    }
+}
+
+
+/* ── MOBILE (max 768px) ── */
+@media (max-width: 768px) {
+
+    /* ---- Banner ---- */
+    .ooverlay h1 {
+        font-size: 26px;
+        padding: 0 15px;
+    }
+
+    .ooverlay h2 {
+        font-size: 16px;
+    }
+
+    /* ---- About section ---- */
+    .about {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 25px;
+    }
+
+    .about video {
+        width: 100%;
+        height: 280px;
+    }
+
+    .about-text {
+        max-width: 100%;
+        margin-top: 0;
+    }
+
+    .about-text h2 {
+        font-size: 24px;
+    }
+
+    .about-text p {
+        font-size: 15px;
+    }
+
+    /* ---- Hunza section ---- */
+    .hunza-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .hunza-section h2 {
+        font-size: 24px;
+    }
+
+
+    /* ---- Wildlife cards ---- */
+    .wildlife h2 {
+        font-size: 26px;
+        letter-spacing: 1px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* ---- Category cards: 1 column ---- */
+    .category h2 {
+        font-size: 26px;
+        letter-spacing: 1px;
+    }
+
+    .category-cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* ---- Facilities: 1 column ---- */
+    .facilities h2 {
+        font-size: 24px;
+    }
+
+    .facilities-cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* ---- Info cards: 1 column ---- */
+    .info-section h2 {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    .info-cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* ---- Geo section ---- */
+    .geo-title {
+        font-size: 24px;
+    }
+
+    .geo-container {
+        flex-direction: column;
+    }
+
+    .geo-left,
+    .geo-right {
+        width: 100%;
+    }
+
+    .geo-left h3,
+    .geo-right h3 {
+        font-size: 20px;
+    }
+
+    /* ---- Download section ---- */
+    .download-section {
+        margin: 20px 15px;
+        padding: 20px 15px;
+    }
+
+    .download-section h2 {
+        font-size: 22px;
+    }
+
+    /* Download buttons stack vertically */
+    .button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .download-btn {
+        display: block;
+        width: 90%;
+        margin: 0;
+        font-size: 14px;
+        padding: 12px;
+        text-align: center;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .info-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .info-section h2 {
+        font-size: 26px;
+    }
+
+    .info-card .cards {
+        padding: 24px 20px;
+    }
+
+    .info-card ul {
+        padding: 20px;
+    }
+}
+
+
+/* ── SMALL MOBILE (max 480px) ── */
+@media (max-width: 480px) {
+
+    .ooverlay h1 {
+        font-size: 20px;
+    }
+
+    .ooverlay h2 {
+        font-size: 13px;
+    }
+
+    .about video {
+        height: 220px;
+    }
+
+    .about-text h2 {
+        font-size: 20px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+    }
+
+    .hunza-section h2,
+    .wildlife h2,
+    .category h2,
+    .facilities h2,
+    .info-section h2,
+    .geo-title {
+        font-size: 20px;
+        letter-spacing: 0.5px;
+    }
+
+   
+
+    .wild-card img {
+        height: 180px;
+    }
+
+    .content h3 {
+        font-size: 18px;
+    }
+
+    .content p,
+    .facility-card li,
+    .info-card li,
+    .category-card li,
+    .geo-right li {
+        font-size: 13px;
+    }
+
+    .facility-card h3 {
+        font-size: 20px;
+    }
+
+    .geo-left h3,
+    .geo-right h3 {
+        font-size: 18px;
+    }
+
+    .download-section h2 {
+        font-size: 18px;
+    }
+
+    .download-btn {
+        font-size: 13px;
+        padding: 10px;
+        width: 95%;
+    }
+
+    .note span {
+        font-size: 12px;
+    }
+}
+
+/* Tablet: 2 columns */
+@media (max-width: 992px) {
+    .hunza-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 220px;
+        gap: 12px;
+    }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 600px) {
+    .hunza-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 240px;
+        gap: 10px;
+    }
+
+    .hunza-card .overlay {
+        /* mobile pe hover kaam nahi karta, isliye overlay hamesha visible rakho */
+        opacity: 1;
+        transform: translateY(0);
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.15) 70%);
+    }
+
+    .hunza-card .overlay h3 {
+        font-size: 17px;
+    }
+
+    .hunza-card .overlay p {
+        font-size: 13px;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .geo-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .geo-left,
+    .geo-right {
+        padding: 30px 25px;
+    }
+
+    .geo-title {
+        font-size: 26px;
+    }
+}
+    </style>
+
+ 
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ══ DESKTOP / STICKY NAVBAR ══ -->
+<header class="navbar">
+
+  <div class="logo">
+    <img src="images/image9-removebg-preview.png" alt="Logo">
+    <span>National Park</span>
+  </div>
+
+  <!-- Desktop nav -->
+  <nav>
+    <ul class="nav-links">
+
+      <li>
+        <a href="index.html">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+      </li>
+
+      <li>
+        <a href="about.html">
+          <i class="fa-solid fa-circle-info"></i> About
+        </a>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">
+          <i class="fa-solid fa-mountain-sun"></i> Parks ▾
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="kruger.html"><i class="fa-solid fa-location-dot"></i> Kruger</a></li>
+          <li><a href="serengeti.html"><i class="fa-solid fa-location-dot"></i> Serengeti</a></li>
+          <li><a href="masai_mara.html"><i class="fa-solid fa-location-dot"></i> Masai Mara</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">
+          <i class="fa-solid fa-paw"></i> Wildlife ▾
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="mammals.html"><i class="fa-solid fa-horse"></i> Mammals</a></li>
+          <li><a href="reptiles.html"><i class="fa-solid fa-dragon"></i> Reptiles</a></li>
+          <li><a href="birds.html"><i class="fa-solid fa-dove"></i> Birds</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="information.html">
+          <i class="fa-solid fa-circle-info"></i> Information
+        </a>
+      </li>
+
+      <li>
+        <a href="map.html">
+          <i class="fa-solid fa-map"></i> Site Map
+        </a>
+      </li>
+
+      <li>
+        <a href="contact.html">
+          <i class="fa-solid fa-phone"></i> Contact
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+
+  <a href="contact.html" class="nav-btn">
+    <i class="fa-solid fa-calendar-check"></i> Plan Visit
+  </a>
+
+  <!-- Hamburger (mobile only) -->
+  <button class="hamburger-btn" onclick="openSidebar()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+
+</header>
+
+<!-- ══ MOBILE SIDEBAR ══ -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="sidebar-header">
+    <div class="logo">
+      <img src="images/image9-removebg-preview.png" alt="Logo">
+      <span>National Park</span>
+    </div>
+    <button class="close-btn" onclick="closeSidebar()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <ul class="sidebar-links">
+
+    <li>
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+    </li>
+
+    <li>
+      <a href="about.html">
+        <i class="fa-solid fa-circle-info"></i> About
+      </a>
+    </li>
+
+    <li>
+      <a href="#" class="dropdown-parent" onclick="toggleSubMenu(this, event)">
+        <i class="fa-solid fa-mountain-sun"></i> Parks
+        <span class="arrow-icon">▾</span>
+      </a>
+      <ul class="sub-menu">
+        <li><a href="kruger.html"><i class="fa-solid fa-location-dot"></i> Kruger</a></li>
+        <li><a href="serengeti.html"><i class="fa-solid fa-location-dot"></i> Serengeti</a></li>
+        <li><a href="masai_mara.html"><i class="fa-solid fa-location-dot"></i> Masai Mara</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="#" class="dropdown-parent" onclick="toggleSubMenu(this, event)">
+        <i class="fa-solid fa-paw"></i> Wildlife
+        <span class="arrow-icon">▾</span>
+      </a>
+      <ul class="sub-menu">
+        <li><a href="mammals.html"><i class="fa-solid fa-horse"></i> Mammals</a></li>
+        <li><a href="reptiles.html"><i class="fa-solid fa-dragon"></i> Reptiles</a></li>
+        <li><a href="birds.html"><i class="fa-solid fa-dove"></i> Birds</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="information.html">
+        <i class="fa-solid fa-circle-info"></i> Information
+      </a>
+    </li>
+
+    <li>
+      <a href="map.html">
+        <i class="fa-solid fa-map"></i> Site Map
+      </a>
+    </li>
+
+    <li>
+      <a href="contact.html">
+        <i class="fa-solid fa-phone"></i> Contact
+      </a>
+    </li>
+
+  </ul>
+
+  <a href="contact.html" class="nav-btn">
+    <i class="fa-solid fa-calendar-check"></i> Plan Visit
+  </a>
+
+</aside>
+
+
+    <section class="banner">
+        <div class="ooverlay">
+            <h1>“Serengeti National Park”</h1>
+            <h2>Where Wildlife Roams Free</h2>
+
+        </div>
+
+    </section>
+
+ 
+    <section class="about">
+        <video autoplay muted loop src="images/masai1.mp4"></video>
+
+        <div class="about-text">
+            <h2>Welcome To Serengeti national park</h2>
+            <p>
+                Welcome to the Serengeti National Park, one of Africa’s most famous wildlife reserves. Covering vast
+                grasslands and rolling plains, it is home to the iconic Big Five — lions, elephants, leopards, rhinos,
+                and buffalos — along with hundreds of other species. Serengeti is known for its breathtaking landscapes,
+                spectacular safaris, and the world-famous great migration of wildebeest and zebras. Whether you are here
+                for wildlife spotting, photography, or just experiencing nature at its best, the Serengeti promises an
+                unforgettable adventure.
+
+            </p>
+        </div>
+    </section>
+    <section class="hunza-section">
+        <h2>explore serengeti </h2>
+        <div class="line"></div>
+        <div class="hunza-grid">
+            <div class="hunza-card">
+                <img src="images/masai3.jpeg" alt="">
+                <div class="overlay">
+                    <h3>lions of serengeti</h3>
+                    <p>Home to powerful prides roaming freely across the golden plains.</p>
+                </div>
+            </div>
+            <div class="hunza-card">
+                <img src="images/masai4.jpeg" alt="">
+                <div class="overlay">
+                    <h3>sky safari experience</h3>
+                    <p>Soar above the vast landscape and enjoy breathtaking aerial views of the wild.</p>
+                </div>
+            </div>
+            <div class="hunza-card">
+                <img src="images/masai5.jpeg" alt="">
+                <div class="overlay">
+                    <h3>serengeti heritage</h3>
+                    <p>Discover the rich traditions and vibrant culture of the Maasai community.</p>
+                </div>
+            </div>
+            <div class="hunza-card">
+                <img src="images/masai7.jpeg" alt="">
+                <div class="overlay">
+                    <h3>golden savannah evenings</h3>
+                    <p>Experience magical sunsets that paint the sky over endless grasslands.</p>
+                </div>
+            </div>
+            <div class="hunza-card">
+                <img src="images/masai6.jpeg" alt="">
+                <div class="overlay">
+                    <h3>the great migration</h3>
+                    <p>Witness millions of wildebeest and zebras moving across the savannas of Masai Mara</p>
+                </div>
+            </div>
+            <div class="hunza-card">
+                <img src="images/bi2.jpeg" alt="">
+                <div class="overlay">
+                    <h3>bird watching trails</h3>
+                    <p>Discover peaceful paths alive with colorful birds and their natural calls.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+  
+          <section class="wildlife">
+    <h2>serengeti national park</h2>
+    <div class="green-line"></div>
+
+    <div class="card-container">
+
+        <div class="wild-card">
+            <img src="images/blue.jpeg">
+            <div class="content">
+                <h3>blue wildebeest</h3>
+                <p><strong>Scientific Name:</strong> Connochaetes taurinus</p>
+                <p><strong>Status:</strong> Least Concern</p>
+                <p>Main species of Great Migration.</p>
+                <div class="button"><a href="mammals.html" class="btn-reptiles">Explore Mammals</a></div>
+            </div>
+        </div>
+
+        <div class="wild-card">
+            <img src="images/az.jpeg">
+            <div class="content">
+                <h3>plains zebra</h3>
+                <p><strong>Scientific Name:</strong> Equus quagga</p>
+                <p><strong>Status:</strong> Near Threatened</p>
+                <p>Moves in huge herds across plains.</p>
+                <div class="button"><a href="mammals.html" class="btn-reptiles">Explore Mammals</a></div>
+            </div>
+        </div>
+
+        <div class="wild-card">
+            <img src="images/ac.jpeg">
+            <div class="content">
+                <h3>cheetah</h3>
+                <p><strong>Scientific Name:</strong> Acinonyx jubatus</p>
+                <p><strong>Status:</strong> Vulnerable</p>
+                <p>Fastest land animal on Earth.</p>
+                <div class="button"><a href="mammals.html" class="btn-reptiles">Explore Mammals</a></div>
+            </div>
+        </div>
+
+        <div class="wild-card">
+            <img src="images/ALL.jpeg">
+            <div class="content">
+                <h3>african lion</h3>
+                <p><strong>Scientific Name:</strong> Panthera leo</p>
+                <p><strong>Status:</strong> Vulnerable</p>
+                <p>Dominant predator of Serengeti.</p>
+                <div class="button"><a href="mammals.html" class="btn-reptiles">Explore Mammals</a></div>
+            </div>
+        </div>
+
+        <div class="wild-card">
+            <img src="images/aaggg.jpeg">
+            <div class="content">
+                <h3>masai giraffe</h3>
+                <p><strong>Scientific Name:</strong> Giraffa camelopardalis tippelskirchi</p>
+                <p><strong>Status:</strong> Endangered</p>
+                <p>Tallest animal of the savanna.</p>
+                <div class="button"><a href="mammals.html" class="btn-reptiles">Explore Mammals</a></div>
+            </div>
+        </div>
+
+        <div class="wild-card">
+            <img src="images/AASA.jpeg">
+            <div class="content">
+                <h3>secretary bird</h3>
+                <p><strong>Scientific Name:</strong> Sagittarius serpentarius</p>
+                <p><strong>Status:</strong> Endangered</p>
+                <p>Famous for killing snakes on foot.</p>
+                <div class="button"><a href="birds.html" class="btn-reptiles">Explore Birds</a></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+    <section class="category">
+    <h2>wildlife categories</h2>
+
+    <div class="category-cards">
+
+        <div class="category-card">
+            <div class="card-header">
+                <span class="icon">🐾</span>
+                <h3>mammals found in serengeti</h3>
+            </div>
+            <ul>
+                <li>African Lion — Dominant predator of the plains</li>
+                <li>Blue Wildebeest — Key species of the Great Migration</li>
+                <li>Plains Zebra — Travels in large migratory herds</li>
+                <li>Cheetah — Fastest land animal in open grasslands</li>
+                <li>Spotted Hyena — Highly social and intelligent hunter</li>
+                <li>Masai Giraffe — Tall browser feeding on acacia trees</li>
+            </ul>
+        </div>
+
+        <div class="category-card">
+            <div class="card-header">
+                <span class="icon">🐦</span>
+                <h3>birds found in serengeti</h3>
+            </div>
+            <ul>
+                <li>Secretary Bird — Snake-hunting raptor of open plains</li>
+                <li>Kori Bustard — One of the heaviest flying birds</li>
+                <li>Grey Crowned Crane — Elegant bird of wetlands</li>
+                <li>Martial Eagle — Powerful bird of prey</li>
+                <li>Lilac-breasted Roller — Brightly colored savannah bird</li>
+                <li>Marabou Stork — Large scavenger near water sources</li>
+            </ul>
+        </div>
+
+        <div class="category-card">
+            <div class="card-header">
+                <span class="icon">🦎</span>
+                <h3>reptiles found in serengeti</h3>
+            </div>
+            <ul>
+                <li>Nile Crocodile — Found in rivers and wetlands</li>
+                <li>Black Mamba — Fast and highly venomous snake</li>
+                <li>Leopard Tortoise — Patterned shell reptile</li>
+                <li>African Rock Python — Large non-venomous snake</li>
+                <li>Monitor Lizard — Large reptile near water bodies</li>
+                <li>Geckos & Skinks — Small reptiles in rocky habitats</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+   
+            <section class="facilities">
+    <h2>serengeti park facilities</h2>
+    <div class="green-line"></div>
+
+    <div class="facilities-cards">
+
+        <div class="facility-card">
+            <div class="card-header">
+                <h3>visitor facilities</h3>
+            </div>
+            <ul>
+                <li>
+                    <i class="fa-solid fa-campground i"></i>
+                    <strong>Safari Lodges & Camps:</strong> Comfortable lodges and tented camps for visitors.
+                </li>
+                <li>
+                    <i class="fa-solid fa-car i"></i>
+                    <strong>Parking Areas:</strong> Organized parking near lodges and viewing areas.
+                </li>
+                <li>
+                    <i class="fa-solid fa-circle-info i"></i>
+                    <strong>Visitor Centers:</strong> Information about wildlife and park rules.
+                </li>
+                <li>
+                    <i class="fa-solid fa-restroom i"></i>
+                    <strong>Restroom Facilities:</strong> Available at major camps and tourist spots.
+                </li>
+                <li>
+                    <i class="fa-solid fa-utensils i"></i>
+                    <strong>Dining Services:</strong> Local and international food options at lodges.
+                </li>
+                <li>
+                    <i class="fa-solid fa-kit-medical i"></i>
+                    <strong>Medical Assistance:</strong> Emergency and first aid services.
+                </li>
+            </ul>
+        </div>
+
+        <div class="facility-card">
+            <div class="card-header">
+                <h3>activities & services</h3>
+            </div>
+            <ul>
+                <li>
+                    <i class="fa-solid fa-route i"></i>
+                    <strong>Wildlife Safaris:</strong> Guided tours across open plains.
+                </li>
+                <li>
+                    <i class="fa-solid fa-camera i"></i>
+                    <strong>Migration Viewing:</strong> Special points for the Great Migration.
+                </li>
+                <li>
+                    <i class="fa-solid fa-binoculars i"></i>
+                    <strong>Bird Watching:</strong> Diverse bird species throughout the park.
+                </li>
+                <li>
+                    <i class="fa-solid fa-person-hiking i"></i>
+                    <strong>Nature Walks:</strong> Guided walking experiences in safe zones.
+                </li>
+                <li>
+                    <i class="fa-solid fa-book-open i"></i>
+                    <strong>Educational Sessions:</strong> Learning programs on wildlife conservation.
+                </li>
+                <li>
+                    <i class="fa-solid fa-shield-halved i"></i>
+                    <strong>Ranger Services:</strong> Protection and visitor guidance.
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+   <section class="info-section">
+    <h2>important information for visitors</h2>
+
+    <div class="info-cards">
+
+        <div class="info-card">
+            <div class="cards">
+                <i class="fa-solid fa-clock ii"></i>
+                <h3>visiting hours</h3>
+            </div>
+            <ul>
+                <li><strong>Daily:</strong> 6:00 AM – 6:00 PM</li>
+                <li><strong>Night Access:</strong> Restricted</li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <div class="cards">
+                <i class="fa-solid fa-ticket-simple ii"></i>
+                <h3>entry fee</h3>
+            </div>
+            <ul>
+                <li><strong>Adults:</strong> USD 70</li>
+                <li><strong>Children:</strong> USD 20</li>
+                <li><strong>Students:</strong> Discounted rates</li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <div class="cards">
+                <i class="fa-solid fa-shield-halved ii"></i>
+                <h3>safety rules</h3>
+            </div>
+            <ul>
+                <li>Stay inside vehicles during game drives</li>
+                <li>Do not feed or chase wildlife</li>
+                <li>Keep a safe distance from animals</li>
+                <li>Follow park ranger instructions</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+  
+          <section class="geo-wrap">
+    <h2 class="geo-title">geological features</h2>
+    <div class="geo-line"></div>
+
+    <div class="geo-container">
+
+        <div class="geo-left">
+            <h3>famous land formations</h3>
+            <p>
+                Serengeti National Park is shaped by ancient volcanic activity, 
+                tectonic movements of the Great Rift Valley, and long-term erosion 
+                that created its vast open plains.
+            </p>
+
+            <ol>
+                <li>
+                    <strong>Endless Plains</strong><br>
+                    The Serengeti is famous for its wide, flat grasslands formed by 
+                    volcanic ash deposits, ideal for large grazing herds.
+                </li>
+                <li>
+                    <strong>Volcanic Soils</strong><br>
+                    Nutrient-rich volcanic soils support lush grasses and seasonal 
+                    vegetation growth.
+                </li>
+                <li>
+                    <strong>Rocky Kopjes</strong><br>
+                    Isolated granite rock formations rise above the plains, providing 
+                    shelter and lookout points for predators.
+                </li>
+                <li>
+                    <strong>Seasonal Rivers</strong><br>
+                    Rivers like the Grumeti carve shallow valleys and provide 
+                    essential water sources for wildlife.
+                </li>
+            </ol>
+        </div>
+
+        <div class="geo-right">
+            <h3>conservation status</h3>
+            <ul>
+                <li><i class="fa-solid fa-globe"></i>
+                    <strong>Region:</strong> Great Rift Valley Zone
+                </li>
+                <li><i class="fa-solid fa-mountain"></i>
+                    <strong>Terrain:</strong> Open Plains, Kopjes, River Valleys
+                </li>
+                <li><i class="fa-solid fa-water"></i>
+                    <strong>Water Sources:</strong> Grumeti & Mara Rivers
+                </li>
+                <li><i class="fa-solid fa-seedling"></i>
+                    <strong>Soil Type:</strong> Volcanic Ash & Alluvial Soil
+                </li>
+                <li><i class="fa-solid fa-sun"></i>
+                    <strong>Climate:</strong> Semi-arid with seasonal rainfall
+                </li>
+                <li><i class="fa-solid fa-paw"></i>
+                    <strong>Wildlife Impact:</strong> Supports migration and grazing
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+    <div class="download-section">
+        <h2>download detailed information</h2>
+        <div class="divider"></div>
+        <p>Download complete details about Serengeti National Park in word document format for offline reference.</p>
+        <div class="button">
+            <a href="Doc1.docx" class="download-btn">
+                <i class="fa-solid fa-download"></i>
+                Download Complete Park Details (Word)
+            </a>
+            <a href="Doc1.docx" class="download-btn">
+                <i class="fa-solid fa-paw"></i>
+                Download Wildlife Guide (Word)
+            </a>
+            <a href="Doc1.docx" class="download-btn">
+                <i class="fa-solid fa-map"></i>
+                Download visitor Guide (Word)
+            </a>
+        </div>
+        <div class="note">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>All documents are in Microsoft Word (.docx) format for easy viewing and printing.</span>
+        </div>
+    </div>
+    <footer class="footer" id="footer1">
+        <script src="footer.js"></script>
+    </footer>
+<script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <style>
+
+       
+.search-section{
+    padding: 60px 20px;
+    text-align: center;
+
+}
+.footer i{
+    list-style: none;
+}
+.search-section h2{
+    font-size: 35px;
+    color: #1f3d1f;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+}
+.search-section p{
+    font-weight: bold;
+    font-size: 15px;
+}
+.search-box{
+    margin-top: 20px;
+}
+.search-box input{
+    padding: 12px;
+    width: 250px;
+    border: 1px solid #1f3d1f;
+    outline:  #1f3d1f;
+}
+.search-box button{
+    padding: 12px 20px;
+    border: none;
+    border-radius: 0px 6px 6px 0px;
+    background-color: #1f3d1f;
+    cursor: pointer;
+    color: white;
+}
+        #map {
+            height: 80vh;
+            /* border-radius: 15px; */
+            /* width: 400px; */
+            z-index: 1;
+        }
+
+        .map-list {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.map-list h2 {
+    text-transform: capitalize;
+    font-size: 32px;
+    color: #1f3d1f;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.map-list h2::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    background: rgb(16, 67, 16);
+    margin: 14px auto 0;
+    border-radius: 2px;
+}
+
+.map-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 35px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.map-list thead tr {
+    background: rgb(16, 67, 16);
+}
+
+.map-list thead th {
+    color: #fff;
+    text-align: left;
+    padding: 18px 22px;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.map-list tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background 0.25s ease;
+}
+
+.map-list tbody tr:last-child {
+    border-bottom: none;
+}
+
+.map-list tbody tr:nth-child(even) {
+    background: #f8faf7;
+}
+
+.map-list tbody tr:hover {
+    background: #eef3ec;
+}
+
+.map-list tbody td {
+    padding: 18px 22px;
+    font-size: 14.5px;
+    color: #444;
+}
+
+.map-list td.td {
+    font-weight: 700;
+    color: #1f3d1f;
+}
+
+/* ---------- View button ---------- */
+.map-list button {
+    background: rgb(16, 67, 16);
+    color: #fff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.map-list button:hover {
+    background: #1f3d1f;
+    transform: translateY(-2px);
+}
+  .province,
+        .structure{
+            padding: 40px;
+        }
+        .province h2,
+        .structure h2{
+            color: #1f3d1f;
+            border-bottom: 3px solid rgb(13, 65, 13);
+            width: 100%;
+            display: inline-block;
+            padding-bottom: 6px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 30px;
+            text-transform: capitalize;
+            
+        }
+        .grid,
+        .griid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px, 1fr));
+            gap: 20px;
+            /* display: flex; */
+        }
+        .card{
+             border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px gray;
+            background: #1f3d1f97;
+            color: white;
+
+        }
+        .carrd{
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px gray;
+            background: #1f3d1f97;
+            
+            color: white;
+        }
+        .card h3{
+             color: white;
+            padding: 12px;
+            font-size: 26px;
+            text-transform: uppercase;
+
+        }
+        .carrd h3{
+            color: #1f3d1f;
+            padding: 12px;
+            text-transform: uppercase;
+             color: white;
+            
+            font-size: 26px;
+        }
+        .card ul,
+        .carrd ul{
+            list-style: none;
+            padding: 15px;
+        }
+        .card li{
+             padding: 8px 0;
+            border-bottom: 1px solid gray;
+            font-size: 18px;
+        }
+        .carrd li{
+            padding: 8px 0;
+            border-bottom: 1px solid rgb(9, 62, 9);
+            font-size: 14px;
+        }
+        .card li:last-child,
+        .carrd li:last-child{
+            border-bottom: none;
+        }
+
+        /* ============================================
+   MAP / SEARCH PAGE — MEDIA QUERIES
+   Apni CSS ke END mein paste karo
+   ============================================ */
+
+/* ── TABLET (max 1024px) ── */
+@media (max-width: 1024px) {
+
+    .search-box input {
+        width: 200px;
+    }
+
+    #map {
+        height: 60vh;
+    }
+
+    .province,
+    .structure {
+        padding: 30px 25px;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+    .map-list h2 { font-size: 28px; }
+    .map-list thead th,
+    .map-list tbody td { padding: 14px 16px; font-size: 13.5px; }
+}
+
+@media (max-width: 768px) {
+    .map-list { padding: 0 16px; margin: 40px auto; }
+    .map-list h2 { font-size: 24px; }
+
+    .map-list table,
+    .map-list thead,
+    .map-list tbody,
+    .map-list th,
+    .map-list td,
+    .map-list tr { display: block; }
+
+    .map-list thead tr { display: none; }
+
+    .map-list tbody tr {
+        margin-bottom: 16px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        padding: 16px 18px;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .map-list tbody tr:nth-child(even) { background: #fff; }
+
+    .map-list tbody td {
+        padding: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 14px;
+    }
+
+    .map-list tbody td:last-child { border-bottom: none; }
+
+    .map-list tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: #1f3d1f;
+        margin-right: 12px;
+    }
+}
+      
+
+
+/* ── MOBILE (max 768px) ── */
+@media (max-width: 768px) {
+
+    /* Search section */
+    .search-section {
+        padding: 40px 15px;
+    }
+
+    .search-section h2 {
+        font-size: 24px;
+    }
+
+    .search-section p {
+        font-size: 14px;
+    }
+
+    /* Search box — input + button stack */
+    .search-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .search-box input {
+        width: 90%;
+        border-radius: 6px;
+    }
+
+    .search-box button {
+        width: 90%;
+        border-radius: 6px;
+    }
+
+    /* Map */
+    #map {
+        height: 50vh;
+    }
+
+    
+    /* Province & Structure */
+    .province,
+    .structure {
+        padding: 25px 15px;
+    }
+
+    .province h2,
+    .structure h2 {
+        font-size: 22px;
+    }
+
+    .grid,
+    .griid {
+        grid-template-columns: 1fr;
+    }
+
+    .card h3,
+    .carrd h3 {
+        font-size: 20px;
+    }
+
+    .card li {
+        font-size: 15px;
+    }
+
+    .carrd li {
+        font-size: 13px;
+    }
+}
+
+
+/* ── SMALL MOBILE (max 480px) ── */
+@media (max-width: 480px) {
+
+    .search-section h2 {
+        font-size: 20px;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 95%;
+    }
+
+    #map {
+        height: 40vh;
+    }
+
+    .map-list h2 {
+        font-size: 18px;
+    }
+
+    .province h2,
+    .structure h2 {
+        font-size: 19px;
+    }
+
+    .card h3,
+    .carrd h3 {
+        font-size: 17px;
+    }
+}
+            </style>
+
+    
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ══ DESKTOP / STICKY NAVBAR ══ -->
+<header class="navbar">
+
+  <div class="logo">
+    <img src="images/image9-removebg-preview.png" alt="Logo">
+    <span>National Park</span>
+  </div>
+
+  <!-- Desktop nav -->
+  <nav>
+    <ul class="nav-links">
+
+      <li>
+        <a href="index.html">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+      </li>
+
+      <li>
+        <a href="about.html">
+          <i class="fa-solid fa-circle-info"></i> About
+        </a>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">
+          <i class="fa-solid fa-mountain-sun"></i> Parks ▾
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="kruger.html"><i class="fa-solid fa-location-dot"></i> Kruger</a></li>
+          <li><a href="serengeti.html"><i class="fa-solid fa-location-dot"></i> Serengeti</a></li>
+          <li><a href="masai_mara.html"><i class="fa-solid fa-location-dot"></i> Masai Mara</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">
+          <i class="fa-solid fa-paw"></i> Wildlife ▾
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="mammals.html"><i class="fa-solid fa-horse"></i> Mammals</a></li>
+          <li><a href="reptiles.html"><i class="fa-solid fa-dragon"></i> Reptiles</a></li>
+          <li><a href="birds.html"><i class="fa-solid fa-dove"></i> Birds</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="information.html">
+          <i class="fa-solid fa-circle-info"></i> Information
+        </a>
+      </li>
+
+      <li>
+        <a href="map.html">
+          <i class="fa-solid fa-map"></i> Site Map
+        </a>
+      </li>
+
+      <li>
+        <a href="contact.html">
+          <i class="fa-solid fa-phone"></i> Contact
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+
+  <a href="contact.html" class="nav-btn">
+    <i class="fa-solid fa-calendar-check"></i> Plan Visit
+  </a>
+
+  <!-- Hamburger (mobile only) -->
+  <button class="hamburger-btn" onclick="openSidebar()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+
+</header>
+
+<!-- ══ MOBILE SIDEBAR ══ -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="sidebar-header">
+    <div class="logo">
+      <img src="images/image9-removebg-preview.png" alt="Logo">
+      <span>National Park</span>
+    </div>
+    <button class="close-btn" onclick="closeSidebar()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <ul class="sidebar-links">
+
+    <li>
+      <a href="index.html">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+    </li>
+
+    <li>
+      <a href="about.html">
+        <i class="fa-solid fa-circle-info"></i> About
+      </a>
+    </li>
+
+    <li>
+      <a href="#" class="dropdown-parent" onclick="toggleSubMenu(this, event)">
+        <i class="fa-solid fa-mountain-sun"></i> Parks
+        <span class="arrow-icon">▾</span>
+      </a>
+      <ul class="sub-menu">
+        <li><a href="kruger.html"><i class="fa-solid fa-location-dot"></i> Kruger</a></li>
+        <li><a href="serengeti.html"><i class="fa-solid fa-location-dot"></i> Serengeti</a></li>
+        <li><a href="masai_mara.html"><i class="fa-solid fa-location-dot"></i> Masai Mara</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="#" class="dropdown-parent" onclick="toggleSubMenu(this, event)">
+        <i class="fa-solid fa-paw"></i> Wildlife
+        <span class="arrow-icon">▾</span>
+      </a>
+      <ul class="sub-menu">
+        <li><a href="mammals.html"><i class="fa-solid fa-horse"></i> Mammals</a></li>
+        <li><a href="reptiles.html"><i class="fa-solid fa-dragon"></i> Reptiles</a></li>
+        <li><a href="birds.html"><i class="fa-solid fa-dove"></i> Birds</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="information.html">
+        <i class="fa-solid fa-circle-info"></i> Information
+      </a>
+    </li>
+
+    <li>
+      <a href="map.html">
+        <i class="fa-solid fa-map"></i> Site Map
+      </a>
+    </li>
+
+    <li>
+      <a href="contact.html">
+        <i class="fa-solid fa-phone"></i> Contact
+      </a>
+    </li>
+
+  </ul>
+
+  <a href="contact.html" class="nav-btn">
+    <i class="fa-solid fa-calendar-check"></i> Plan Visit
+  </a>
+
+</aside>
+
+<section class="search-section">
+    <h2>find a national park</h2>
+    <p>Search by park name or location</p>
+    <div class="search-box">
+        <input  type="text"   placeholder="Enter park name or city">
+        <button>Search Parks</button>
+    </div>
+ </section>
+    <div id="map"></div>
+    <section class="map-list">
+        <h2> National parks Information</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Park Name</th>
+                    <th>location</th>
+                    <th>Country</th>
+                    <th>Area (km)</th>
+                    <th>Established</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+    <tr>
+        <td class="td" data-label="Park Name">Kruger National Park</td>
+        <td data-label="Location">23.9884° S, 31.5547° E</td>
+        <td data-label="Country">South Africa</td>
+        <td data-label="Area">19,485 km²</td>
+        <td data-label="Established">1926</td>
+        <td data-label="Details"><button>View</button></td>
+    </tr>
+    <tr>
+        <td class="td" data-label="Park Name">Serengeti National Park</td>
+        <td data-label="Location">2.3333° S, 34.8333° E</td>
+        <td data-label="Country">Tanzania</td>
+        <td data-label="Area">14,763 km²</td>
+        <td data-label="Established">1951</td>
+        <td data-label="Details"><button>View</button></td>
+    </tr>
+    <tr>
+        <td class="td" data-label="Park Name">Masai Mara National Reserve</td>
+        <td data-label="Location">1.4061° S, 35.0128° E</td>
+        <td data-label="Country">Kenya</td>
+        <td data-label="Area">1,510 km²</td>
+        <td data-label="Established">1961</td>
+        <td data-label="Details"><button>View</button></td>
+    </tr>
+</tbody>
+        </table>
+    </section>
+    <section class="province">
+        <h2>National Park by region</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>south africa</h3>
+                <ul>
+                    <li>Kruger National Park</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Tanzania</h3>
+                <ul>
+                    <li>Serengeti National Park</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Kenya</h3>
+                <ul>
+                    <li>Masai Mara National Reserve</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section class="structure">
+        <h2>website structue map</h2>
+        <div class="griid">
+            <div class="carrd">
+                <h3>main pages</h3>
+                <ul>
+                    <li>National Parks Directory</li>
+        <li>Wildlife Information</li>
+        <li>Interactive Site Map</li>
+        <li>Contact Us</li>
+                </ul>
+            </div>
+            <div class="carrd">
+                <h3>park information pages</h3>
+                <ul>
+                    <li>Kruger National Park</li>
+        <li>Serengeti National Park</li>
+        <li>Masai Mara National Reserve</li>
+        <li>Wildlife Details</li>
+        <li>Visitor Facilities</li>
+        <li>Location & Maps</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="footer" id="footer1">
+<script src="footer.js"></script>
+</footer>
+
+
+
+
+    <script>
+        navigator.geolocation.getCurrentPosition(function (geomap) {
+            let m = geomap.coords.latitude
+            let g = geomap.coords.longitude
+           
+
+            var map = L.map('map').setView([m, g], 13);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+            var marker = L.marker([m, g]).addTo(map);
+        })
+    </script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
